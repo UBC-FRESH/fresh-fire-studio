@@ -7,6 +7,8 @@ harvest planning and rolling-horizon re-planning with recourse.
 
 <https://ubc-fresh.github.io/fresh-fire-studio/frst422/>
 
+Printable presenter notes: <https://ubc-fresh.github.io/fresh-fire-studio/frst422/files/frst422-presenter-notes.pdf>
+
 ## What it does
 
 - Loads the AFRF Gavin Lake block from the public WS4 instance:
@@ -93,3 +95,17 @@ was inspected. The rebuild does not depend on that archive.
   blocks differ.
 - **Keyboard:** `Space` play/pause; `←`/`→` step.
 - **Focus lab:** hides the hero and notes for projection.
+
+## Rebuild the presenter PDF
+
+```bash
+cd /srv/shared-data/gep/ws4/fresh-fire
+pandoc docs/frst422/presenter-notes.md \
+  -o portal/frst422/files/frst422-presenter-notes.pdf \
+  --pdf-engine=pdflatex \
+  --include-in-header=docs/frst422/presenter-header.tex \
+  --columns=100
+```
+
+The PDF is three letter-size pages: setup, walkthrough and numbers, then
+troubleshooting and the one-minute version.
