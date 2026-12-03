@@ -95,9 +95,10 @@ def main() -> None:
     (OUT / "briefs").mkdir(exist_ok=True)
     for name in ("bc", "cfs"):
         (OUT / "briefs" / f"{name}.html").write_text(brief(name), encoding="utf-8")
-    sopfeu = ROOT / "portal" / "sopfeu"
-    if sopfeu.is_dir():
-        shutil.copytree(sopfeu, OUT / "sopfeu")
+    for name in ("sopfeu", "sofeu"):
+        page_dir = ROOT / "portal" / name
+        if page_dir.is_dir():
+            shutil.copytree(page_dir, OUT / name)
     shutil.copytree(ROOT / "portal" / "static", OUT / "static")
     shutil.copytree(ROOT / "docs" / "reel", OUT / "reel")
     print(f"exported {len(CASES)} cases to {OUT}")

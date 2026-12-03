@@ -476,3 +476,8 @@ app.mount(
     StaticFiles(directory=ROOT / "portal" / "sopfeu", html=True),
     name="sopfeu",
 )
+app.mount(
+    "/sofeu",
+    StaticFiles(directory=ROOT / "portal" / "sofeu", html=True),
+    name="sofeu",
+)

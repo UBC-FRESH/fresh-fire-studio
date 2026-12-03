@@ -32,3 +32,9 @@ def test_methods_page_reports_mortality_and_treatment_limits() -> None:
         assert "Open FFS data" in page
         assert "Access Only" in page
         assert "BC VRI 2025 Rank 1" in page
+
+
+def test_sofeu_alias_redirects_to_sopfeu() -> None:
+    page = (ROOT / "portal" / "sofeu" / "index.html").read_text(encoding="utf-8")
+    assert 'url=../sopfeu/' in page
+    assert 'href="../sopfeu/"' in page
