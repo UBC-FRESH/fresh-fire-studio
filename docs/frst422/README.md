@@ -74,3 +74,9 @@ are not in this demo.
 5. **40–50 min — change the world.** Change seed, return interval, disturbance
    type, salvage rate or land base. Re-run. The lesson is the comparison, not a
    single “right” answer.
+
+## Archive note
+
+The local `frst422/chablis.zip` contains only directory entries and macOS
+`__MACOSX` metadata; no BeanShell scripts were present in the archive when it
+was inspected. The rebuild does not depend on that archive.

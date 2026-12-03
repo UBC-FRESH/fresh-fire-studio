@@ -923,7 +923,7 @@
         `<strong>Initial landscape.</strong> ${fmtInt(meta.blocks)} blocks, ` +
         `${fmtInt(meta.managed_area_ha)} ha C-class, ` +
         `${fmtInt(meta.total_area_ha)} ha total. ` +
-        `Initial growing stock: <strong>${fmtCompact(meta.initial_volume_m3)} m³</strong>.`;
+        `Total initial growing stock: <strong>${fmtCompact(meta.initial_volume_m3)} m³</strong>.`;
       return;
     }
     const result = state.results[state.view];
