@@ -31,7 +31,7 @@ A deterministic plan is optimal for the future it assumes; rolling-horizon plann
 
 ## The six-minute walkthrough
 
-The **Presenter walkthrough** strip above the controls executes these steps automatically. Click **Start**, then **Next step ->**. This table is the talk track.
+The **Presenter walkthrough** strip above the controls executes these steps automatically. Click **Start**, then **Next step ->**. These steps are the talk track.
 
 ### Step 1 — Start
 
