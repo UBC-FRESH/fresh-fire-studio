@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import html
 import json
-import os
 import time
 from pathlib import Path
 from typing import Any
@@ -110,7 +109,6 @@ def _case_card(case: dict[str, Any]) -> str:
     region = html.escape(str(case["region"]))
     tone = html.escape(str(case.get("tone", "benchmark")))
     area = _fmt(case.get("area_ha"), " ha")
-    area_label = html.escape(str(case.get("area_label", "observed")))
     return f"""
     <a class="case-card tone-{tone}" href="/case/{slug}">
       <div class="case-art">
@@ -316,7 +314,7 @@ footer{{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fo
   <form id="assistant-form"><textarea id="assistant-question" maxlength="1200" placeholder="Ask about the fires, model, VRI pilots, or a pilot…" aria-label="Your question"></textarea><button id="assistant-submit" type="submit">Ask</button></form>
   <div id="assistant-status">Ask about the fire, the model, the VRI pilots, or a pilot.</div>
 </aside>
-<footer><span><a href="https://fresh.forestry.ubc.ca">UBC FRESH Lab</a> · Forest Resources and Ecosystem Services Hub · UBC Faculty of Forestry & Environmental Stewardship</span><span><a href="/reel">70s reel</a> · <a href="/bc">BC</a> · <a href="/cfs">CFS</a> · synthetic tree layer · research use</span></footer>
+<footer><span><a href="https://fresh.forestry.ubc.ca">UBC FRESH Lab</a> · Forest Resources and Ecosystem Services Hub · UBC Faculty of Forestry & Environmental Stewardship</span><span><a href="/reel">70s reel</a> · <a href="/bc">BC</a> · <a href="/cfs">CFS</a> · <a href="/sopfeu">SOPFEU</a> · synthetic tree layer · research use</span></footer>
 </div></body></html>"""
 
 
@@ -473,3 +471,8 @@ def health() -> JSONResponse:
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 app.mount("/reel", StaticFiles(directory=ROOT / "docs" / "reel", html=True), name="reel")
+app.mount(
+    "/sopfeu",
+    StaticFiles(directory=ROOT / "portal" / "sopfeu", html=True),
+    name="sopfeu",
+)

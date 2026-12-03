@@ -10,7 +10,19 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from portal.app import CASES, G50872_CASE, VRI_CASE, _case_page, _landing, brief, case, home, methods, pilot, suppression_replay
+from portal.app import (
+    CASES,
+    G50872_CASE,
+    VRI_CASE,
+    _case_page,
+    _landing,
+    brief,
+    case,
+    home,
+    methods,
+    pilot,
+    suppression_replay,
+)
 
 OUT = ROOT / "public"
 
@@ -23,6 +35,7 @@ def _rewrite_index(payload: str) -> str:
     payload = payload.replace('href="/cfs"', 'href="cfs.html"')
     payload = payload.replace('href="/reel"', 'href="reel/index.html"')
     payload = payload.replace('href="/suppression"', 'href="suppression/"')
+    payload = payload.replace('href="/sopfeu"', 'href="sopfeu/index.html"')
     payload = payload.replace('href="/briefs/bc"', 'href="briefs/bc.html"')
     payload = payload.replace('href="/briefs/cfs"', 'href="briefs/cfs.html"')
     payload = payload.replace('src="/static/', 'src="static/')
@@ -82,6 +95,9 @@ def main() -> None:
     (OUT / "briefs").mkdir(exist_ok=True)
     for name in ("bc", "cfs"):
         (OUT / "briefs" / f"{name}.html").write_text(brief(name), encoding="utf-8")
+    sopfeu = ROOT / "portal" / "sopfeu"
+    if sopfeu.is_dir():
+        shutil.copytree(sopfeu, OUT / "sopfeu")
     shutil.copytree(ROOT / "portal" / "static", OUT / "static")
     shutil.copytree(ROOT / "docs" / "reel", OUT / "reel")
     print(f"exported {len(CASES)} cases to {OUT}")

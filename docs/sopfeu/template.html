@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="$if(lang)$$lang$$else$fr$endif$">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$title$ · SOPFEU · FRESH Fire Studio</title>
+<meta name="description" content="$if(description)$$description$$else$FRESH Fire Studio and WS4 introduction for SOPFEU.$endif$">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="../"><span class="mark"></span> FRESH Fire Studio</a>
+    <nav class="head-nav">
+      <a href="index.html">SOPFEU</a>
+      $if(alt_href)$<a href="$alt_href$">$alt_label$</a>$endif$
+      $if(pdf_href)$<a class="pdf" href="$pdf_href$">PDF</a>$endif$
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <div class="kicker">$doc_type$ · $date$</div>
+    <h1>$title$</h1>
+    $if(subtitle)$<p class="subtitle">$subtitle$</p>$endif$
+    <p class="byline">$author$</p>
+  </div>
+
+  <div class="layout $if(toc)$with-toc$else$no-toc$endif$">
+    $if(toc)$
+    <aside class="toc">
+      <div class="toc-title">$toc_label$</div>
+      $toc$
+    </aside>
+    $endif$
+    <article class="doc-body">
+      $body$
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span><a href="../">FRESH Fire Studio</a> · UBC FRESH Lab</span>
+    <span>
+      <a href="index.html">SOPFEU introduction</a>
+      $if(pdf_href)$ · <a href="$pdf_href$">PDF</a>$endif$
+    </span>
+  </div>
+</footer>
+</body>
+</html>

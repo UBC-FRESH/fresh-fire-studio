@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRESH Fire Studio and WS4 · SOPFEU · FRESH Fire Studio</title>
+<meta name="description" content="Introduction note on FRESH Fire Studio
+and WS4 for SOPFEU.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="../"><span class="mark"></span> FRESH Fire Studio</a>
+    <nav class="head-nav">
+      <a href="index.html">SOPFEU</a>
+      <a href="note-fr.html">Français</a>
+      <a class="pdf" href="files/sopfeu-note-en.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <div class="kicker">Introduction note · December 2026</div>
+    <h1>FRESH Fire Studio and WS4</h1>
+    <p class="subtitle">An open testbed for fire behaviour, suppression
+and landscape planning</p>
+    <p class="byline">UBC FRESH Lab — Faculty of Forestry &amp;
+Environmental Stewardship</p>
+  </div>
+
+  <div class="layout with-toc">
+        <aside class="toc">
+      <div class="toc-title">Contents</div>
+      <ul>
+      <li><a href="#in-brief" id="toc-in-brief">In brief</a></li>
+      <li><a href="#context" id="toc-context">1. Context</a></li>
+      <li><a href="#the-platform-in-five-layers"
+      id="toc-the-platform-in-five-layers">2. The platform in five
+      layers</a></li>
+      <li><a href="#what-we-have-demonstrated"
+      id="toc-what-we-have-demonstrated">3. What we have
+      demonstrated</a></li>
+      <li><a href="#suppression-simulation-and-optimisation"
+      id="toc-suppression-simulation-and-optimisation">4. Suppression
+      simulation and optimisation</a></li>
+      <li><a href="#why-sopfeu-why-now" id="toc-why-sopfeu-why-now">5.
+      Why SOPFEU, why now</a></li>
+      <li><a href="#four-collaboration-tracks"
+      id="toc-four-collaboration-tracks">6. Four collaboration
+      tracks</a></li>
+      <li><a href="#data-governance-and-ownership"
+      id="toc-data-governance-and-ownership">7. Data, governance and
+      ownership</a></li>
+      <li><a href="#next-steps" id="toc-next-steps">8. Next
+      steps</a></li>
+      <li><a href="#appendix-a-what-the-system-does-not-do"
+      id="toc-appendix-a-what-the-system-does-not-do">Appendix A — What
+      the system does not do</a></li>
+      <li><a href="#appendix-b-links-and-references"
+      id="toc-appendix-b-links-and-references">Appendix B — Links and
+      references</a></li>
+      </ul>
+    </aside>
+        <article class="doc-body">
+      <p><strong>Prepared for:</strong> SOPFEU (Société de protection
+      des forêts contre le feu) — Scientific and Technological
+      Innovation Service</p>
+      <p><strong>Subject:</strong> Introduction and possible
+      collaboration</p>
+      <p><strong>Version:</strong> 1.0 — working document</p>
+      <h2 id="in-brief">In brief</h2>
+      <ul>
+      <li><strong>The platform.</strong> FRESH Fire Studio is a public,
+      deterministic 3D replay platform for Canadian benchmark fires. It
+      is powered by WS4, the UBC FRESH Lab’s spatially explicit forest
+      landscape model, and by the FBP fire-behaviour core: Rothermel
+      surface fire, Van Wagner crown fire, the FWI System and Huygens
+      arrival-time growth on a grid.</li>
+      <li><strong>What is demonstrated.</strong> The kernel reproduces
+      Rothermel/Anderson and FBP/cffdrs standard cases. Six public fires
+      are replayed. A suppression module already explores containment
+      lines, drops, aircraft cycles, water persistence and
+      breaches.</li>
+      <li><strong>What is not.</strong> The suppression module is a
+      research testbed, not an operational tool. It does not predict the
+      outcome of a real intervention and is not calibrated for
+      Quebec.</li>
+      <li><strong>Why SOPFEU.</strong> Quebec brings fires, fuels,
+      weather and suppression operations that are missing from our
+      current cases. A partnership would let us confront the model with
+      real data and build something useful, open and auditable.</li>
+      <li><strong>Next step.</strong> A 60–90 minute technical meeting
+      to choose one or two Quebec fires and define a first 4–6 month
+      deliverable.</li>
+      </ul>
+      <h2 id="context">1. Context</h2>
+      <p>Wildfire decisions are getting harder: extreme seasons,
+      wildland-urban interfaces, limited resources and climate change.
+      Organisations must choose where to intervene, with what, and when
+      — often using proprietary models or tools whose assumptions cannot
+      be inspected.</p>
+      <p>Fire modelling is already mature in many respects: FBP, FSim,
+      Prometheus, FireSTARR and Cell2Fire, among others. The gap is not
+      a new spread model. The gap is an open, auditable chain from
+      public or partner data to fire behaviour, suppression effects,
+      landscape planning and 3D communication — with reproducible
+      results, explicit uncertainty and documented failures.</p>
+      <p>The research question is therefore: to what extent can such a
+      testbed help an organisation like SOPFEU compare suppression and
+      management strategies without overstating what science can
+      predict?</p>
+      <h2 id="the-platform-in-five-layers">2. The platform in five
+      layers</h2>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Layer</th>
+      <th>What it does</th>
+      <th>Current state</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1. Behaviour and growth</td>
+      <td>FBP, Rothermel, Van Wagner crown, FWI, Huygens</td>
+      <td>Standard-case validated; event-scale limits</td>
+      </tr>
+      <tr class="even">
+      <td>2. Suppression effects</td>
+      <td>Lines, drops, water, decay, breaches</td>
+      <td>Research prototype</td>
+      </tr>
+      <tr class="odd">
+      <td>3. Logistics and decisions</td>
+      <td>Travel, queues, cycles, resources</td>
+      <td>Prototype; optimisation next</td>
+      </tr>
+      <tr class="even">
+      <td>4. Landscape and planning</td>
+      <td>WS4, fire regime, risk, optimisation</td>
+      <td>Mature for forest planning; fire-aware next</td>
+      </tr>
+      <tr class="odd">
+      <td>5. Visualisation and communication</td>
+      <td>3D replay, observed vs modelled extent</td>
+      <td>Public; communication, not prediction</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="behaviour-and-growth">2.1 Behaviour and growth</h3>
+      <p>The FBP core (Canadian Forest Fire Behavior Prediction System)
+      implements Rothermel surface fire, Van Wagner crown fire, the FWI
+      System and Huygens growth on a grid. Each cell is evaluated from
+      fuel, weather, slope and aspect; the front is the envelope of
+      arrival times. The model is deterministic and reproducible.</p>
+      <p>The kernel has been validated against Rothermel/Anderson and
+      FBP/cffdrs standard cases, then compared with observed fires
+      including Dogrib 2001. Event-scale comparisons remain modest, with
+      an IoU around 0.2 on Dogrib, consistent with the published state
+      of practice. We do not present a high IoU as proof of operational
+      skill.</p>
+      <h3 id="suppression-effects">2.2 Suppression effects</h3>
+      <p>The suppression module represents time-stamped events:
+      containment lines built, held, breached or abandoned; water or
+      retardant drops with geometry, depth, canopy penetration and
+      decay; aircraft cycles; queues; required depth; and local effects
+      on rate of spread.</p>
+      <p>Effect parameters come from the literature: Wheatley (2024) for
+      rate-of-spread reduction, intensity reduction and hold times;
+      McFayden et al. (2023) for drop contours, stacking and breach
+      criteria; Van Wagner and Taylor (2022) for theoretical water
+      depths. These parameters are treated as uncertainty ranges, not
+      constants.</p>
+      <h3 id="logistics-and-decisions">2.3 Logistics and decisions</h3>
+      <p>A deterministic dispatch and assignment prototype already
+      exists: it computes travel, service times, availability windows,
+      delays and resource utilisation. The next step is a discrete-event
+      engine with bases, water sources, refilling, crew shifts, safety
+      constraints and competing incidents. That engine will feed
+      resource and tactic optimisation.</p>
+      <h3 id="landscape-and-planning">2.4 Landscape and planning</h3>
+      <p>WS4 (Wood Supply Simulation System) is a spatially explicit
+      forest landscape model: fragments are the decision units, blocks
+      are aggregated at runtime, and adjacency, patch structure and road
+      access are enforced inside simulation and optimisation. It has a
+      mature optimisation engine for harvest schedules and spatial
+      targets, with exact replay; GPU acceleration is part of the Fresh
+      Solutions research architecture.</p>
+      <p>Fire enters as a source of events and risk. Fire-aware
+      optimisation is not yet supported: in the current estate case the
+      objective is harvest area, and a fire-blind repeat produces the
+      same schedule. We document that boundary explicitly rather than
+      claiming a capability we do not have.</p>
+      <h3 id="visualisation-and-communication">2.5 Visualisation and
+      communication</h3>
+      <p>FRESH Fire Studio adds a 3D layer: landscape, fuel, terrain,
+      synthetic trees, flames, smoke, tree states and
+      observed-versus-modelled perimeters. The replay is deterministic
+      and can be inspected, paused and compared.</p>
+      <figure>
+      <img src="assets/vri-pilot.jpg" style="width:75.0%"
+      alt="3D replay of a VRI pilot landscape in British Columbia. The tree layer is synthetic; colours distinguish tree states (live, burned, consumed)." />
+      <figcaption aria-hidden="true">3D replay of a VRI pilot landscape
+      in British Columbia. The tree layer is synthetic; colours
+      distinguish tree states (live, burned, consumed).</figcaption>
+      </figure>
+      <p>The tree layer is synthetic and the replay is not an
+      operational prediction. It is a communication and inspection tool,
+      useful for explaining a scenario, a result or a limit.</p>
+      <h2 id="what-we-have-demonstrated">3. What we have
+      demonstrated</h2>
+      <h3 id="kernel-validation">3.1 Kernel validation</h3>
+      <p>The standard cases pass: Rothermel/Anderson, FBP/cffdrs, Van
+      Wagner crown and the growth ellipse. The Dogrib comparison is a
+      separate event test. These tests are necessary but not sufficient
+      to validate a landscape. Event comparisons remain inside the
+      published envelope, with substantial area and perimeter
+      biases.</p>
+      <h3 id="the-2003_526-case">3.2 The 2003_526 case</h3>
+      <p>The 2003_526 case is a 520 ha observed fire. Under free burn,
+      the model fills the burnable basin and reaches 5,325 ha. That is
+      an important negative result: the model does not contain the fire
+      because suppression is not in the kernel. That is precisely the
+      problem the suppression module is designed to represent.</p>
+      <p>A realistic mission of 21 sorties and 126,000 L does not change
+      the final area: it remains 5,325 ha. The line is too short, too
+      thin or poorly placed; the flanks remain open; the water
+      evaporates. A synthetic 20-cell control barrier, held permanently,
+      reduces the area to 3,575 ha. The message is clear: when geometry
+      is sufficient, the effect branch responds; when geometry is not
+      sufficient, the result is a placement failure, not a kernel
+      failure.</p>
+      <p>A 12-aircraft, 228-sortie scenario wets the entire line before
+      arrival, but the water is effective for only 17–18 minutes; every
+      cell breaches after expiry. To maintain a line by re-wetting, the
+      successful lower bounds range from 54 to 65 aircraft, with perfect
+      continuous supply. These are diagnostic results, not operational
+      plans, but they show the kind of question the testbed can
+      inform.</p>
+      <h3 id="optimisation">3.3 Optimisation</h3>
+      <p>WS4 already optimises harvest schedules at scale, with hundreds
+      of thousands of blocks, spatial constraints, targets and exact
+      replay. In the current estate case, fire is an event source but
+      the objective remains harvest.</p>
+      <p>The current boundary is therefore clear: we can optimise the
+      landscape, not yet the suppression. The next step is to put
+      suppression decisions inside the optimisation loop, with explicit
+      objectives and operational constraints.</p>
+      <h2 id="suppression-simulation-and-optimisation">4. Suppression
+      simulation and optimisation</h2>
+      <p>The development programme has three stages.</p>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Stage</th>
+      <th>Content</th>
+      <th>State</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1. Contract and effects</td>
+      <td>Scenarios, lines, drops, water, decay, breaches</td>
+      <td>Prototype</td>
+      </tr>
+      <tr class="even">
+      <td>2. Logistics</td>
+      <td>Bases, water sources, cycles, queues, refilling, shifts,
+      safety</td>
+      <td>In development</td>
+      </tr>
+      <tr class="odd">
+      <td>3. Optimisation</td>
+      <td>Resources, timing, placement, fleet, receding horizon, 3D
+      replay</td>
+      <td>To build</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>Optimisation will target explicit, multiple objectives: area
+      burned at a given horizon, containment time, water or retardant
+      volume, residual risk, cost and safety constraints. Results will
+      be scenario comparisons under uncertainty, not a single
+      “optimum”.</p>
+      <p>The optimisation architecture is the one developed in WS4 and
+      Fresh Solutions: compiled state, exact evaluation, hybrid CPU/GPU
+      search and exact replay of every solution. It has been
+      demonstrated on large problems. We want to apply it to suppression
+      logistics, where decisions are sequential, spatial and
+      resource-constrained.</p>
+      <h2 id="why-sopfeu-why-now">5. Why SOPFEU, why now</h2>
+      <p>Quebec is not British Columbia. Fuels, weather, topography,
+      suppression practices, fleet and operational constraints differ.
+      Our current cases are Canadian, but they are not
+      Quebec-specific.</p>
+      <p>A partnership with SOPFEU would bring:</p>
+      <ul>
+      <li>reference fires and operational data;</li>
+      <li>expertise on tactics, resources and decisions;</li>
+      <li>a testbed for calibration and validation;</li>
+      <li>relevant research questions and grounding in practice.</li>
+      </ul>
+      <p>In return, SOPFEU would get:</p>
+      <ul>
+      <li>an independent, open testbed for comparing scenarios;</li>
+      <li>a training and after-action review tool;</li>
+      <li>capacity to analyse logistics and resources;</li>
+      <li>leverage for grants and collaborations;</li>
+      <li>no dependence on a proprietary vendor.</li>
+      </ul>
+      <h2 id="four-collaboration-tracks">6. Four collaboration
+      tracks</h2>
+      <table>
+      <colgroup>
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Track</th>
+      <th>Question</th>
+      <th>First deliverable</th>
+      <th>Horizon</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>A. Quebec benchmark</td>
+      <td>Does the model reproduce two or three Quebec fires
+      adequately?</td>
+      <td>Benchmark report and 3D replay</td>
+      <td>4–6 months</td>
+      </tr>
+      <tr class="even">
+      <td>B. Suppression logistics</td>
+      <td>Which resources, delays and placements contain a fire?</td>
+      <td>Scenario simulator and optimisation prototype</td>
+      <td>6–12 months</td>
+      </tr>
+      <tr class="odd">
+      <td>C. Training and communication</td>
+      <td>Can 3D replay support after-action reviews and briefings?</td>
+      <td>Replay module and workshop</td>
+      <td>3–6 months</td>
+      </tr>
+      <tr class="even">
+      <td>D. Landscape and treatments</td>
+      <td>Where should fuel be treated to reduce landscape risk?</td>
+      <td>Treatment scenario analysis</td>
+      <td>12–18 months</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="a.-quebec-benchmark">A. Quebec benchmark</h3>
+      <p>We propose to select two or three recent fires, representative
+      of different conditions and sizes, and replay them with available
+      data: perimeters, ignition, weather, fuel, terrain and, where
+      possible, suppression actions. Part of the work will be to adapt
+      the conversion rules from Quebec ecoforest inventory to FBP fuel
+      types, and to test the sensitivity of results to those rules. The
+      goal is not to win an IoU contest, but to understand biases,
+      sensitivities and the conditions under which the model is
+      useful.</p>
+      <h3 id="b.-suppression-logistics">B. Suppression logistics</h3>
+      <p>This is the track most directly tied to the next development
+      step. The task is to encode SOPFEU resources, bases, water
+      sources, cycles, safety rules and priorities in a scenario, then
+      simulate and optimise deployment choices. Typical questions: how
+      many aircraft, at what time, on which segment, with what relay,
+      and with what level of confidence?</p>
+      <h3 id="c.-training-and-communication">C. Training and
+      communication</h3>
+      <p>3D replay can help explain a fire, a scenario or a decision. It
+      can also support after-action reviews and briefings with partners
+      or communities. The condition is to distinguish clearly between
+      what is observed, what is simulated and what is illustrative.</p>
+      <h3 id="d.-landscape-and-treatments">D. Landscape and
+      treatments</h3>
+      <p>Longer term, the testbed can connect suppression to landscape
+      planning: fuel treatments, fuel breaks, access and residual risk.
+      This track builds on WS4’s existing spatial optimisation and
+      fire-regime calibration.</p>
+      <h2 id="data-governance-and-ownership">7. Data, governance and
+      ownership</h2>
+      <p>Our default policy is simple:</p>
+      <ul>
+      <li>public data only in public repositories;</li>
+      <li>partner data in a private instance, under a data-sharing
+      agreement;</li>
+      <li>no transfer of raw data without written agreement;</li>
+      <li>partner review of results before any publication;</li>
+      <li>acknowledgement and co-authorship under the lab’s
+      guidelines.</li>
+      </ul>
+      <p>Data can remain with SOPFEU or be hosted at UBC in a segregated
+      environment. Sensitive documents are not published. Indigenous and
+      territorial data questions are handled under free, prior and
+      informed consent principles, with the communities concerned.</p>
+      <p>The code is open, but that does not mean the data are. The
+      separation between public code, partner data and published results
+      is explicit in how we work.</p>
+      <p>For a first pilot, the most useful data would be:</p>
+      <ul>
+      <li>observed perimeters and their time progression;</li>
+      <li>ignition point and time;</li>
+      <li>hourly or daily weather;</li>
+      <li>the ecoforest map and fuel types;</li>
+      <li>the digital terrain model;</li>
+      <li>the resource and action log (type, time, location, volume),
+      plus containment times and line locations.</li>
+      </ul>
+      <p>Missing data can be replaced by public values or scenarios, but
+      the quality of the benchmark depends on them.</p>
+      <h2 id="next-steps">8. Next steps</h2>
+      <p>We propose the following sequence:</p>
+      <ol type="1">
+      <li>A 60–90 minute technical meeting with the Scientific and
+      Technological Innovation Service and, if appropriate,
+      operations.</li>
+      <li>Selection of one or two Quebec fires and a quick audit of
+      available data.</li>
+      <li>Definition of a 4–6 month pilot with deliverables,
+      responsibilities and success criteria.</li>
+      <li>A data-sharing agreement and, if the fit is good, a joint
+      grant application.</li>
+      </ol>
+      <p>Questions for the first meeting:</p>
+      <ul>
+      <li>Which fires are most representative for SOPFEU?</li>
+      <li>What data are available, at what resolution and under what
+      conditions?</li>
+      <li>Which decision problem should be prioritised: initial attack,
+      aerial support, fleet management, training?</li>
+      <li>What level of fidelity and what decision horizon are
+      useful?</li>
+      <li>Who are the operational experts who could validate the
+      scenarios?</li>
+      </ul>
+      <h2 id="appendix-a-what-the-system-does-not-do">Appendix A — What
+      the system does not do</h2>
+      <ul>
+      <li>It is not a real-time operational prediction system.</li>
+      <li>It is not a validated model of suppression effectiveness in
+      Quebec.</li>
+      <li>It is not a replacement for SOPFEU professional
+      judgement.</li>
+      <li>It is not a coupled fire-atmosphere model.</li>
+      <li>Spotting and ember transport are screening approximations, off
+      by default.</li>
+      <li>The tree layer is synthetic; it is not a measured
+      inventory.</li>
+      <li>Structure loss, evacuation and health impacts are adjacent
+      layers, not outputs of the suppression model.</li>
+      <li>Fire-aware landscape optimisation and suppression logistics
+      optimisation are research directions, not delivered products.</li>
+      </ul>
+      <h2 id="appendix-b-links-and-references">Appendix B — Links and
+      references</h2>
+      <p><strong>Links</strong></p>
+      <ul>
+      <li>FRESH Fire Studio: <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/</a></li>
+      <li>VRI pilot (real landscape, synthetic trees): <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/pilot-vri.html"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/pilot-vri.html</a></li>
+      <li>Suppression case study: <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/static/p179-case-study.pdf"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/static/p179-case-study.pdf</a></li>
+      <li>Diagnostic suppression replay: <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/suppression/"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/suppression/</a></li>
+      <li>Studio code: <a
+      href="https://github.com/UBC-FRESH/fresh-fire-studio"
+      class="uri">https://github.com/UBC-FRESH/fresh-fire-studio</a></li>
+      <li>WS4 code: <a href="https://github.com/UBC-FRESH/ws4"
+      class="uri">https://github.com/UBC-FRESH/ws4</a></li>
+      </ul>
+      <p><strong>Key references</strong></p>
+      <ul>
+      <li>Forestry Canada Fire Danger Group. 1992. <em>Development and
+      structure of the Canadian Forest Fire Behavior Prediction
+      System</em>. Information Report ST-X-3.</li>
+      <li>Rothermel, R.C. 1972. <em>A mathematical model for predicting
+      fire spread in wildland fuels</em>. USDA Forest Service Research
+      Paper INT-115.</li>
+      <li>Van Wagner, C.E. 1977. Conditions for the start and spread of
+      crown fire. <em>Canadian Journal of Forest Research</em> 7:
+      23–34.</li>
+      <li>Van Wagner, C.E., and Taylor, S.W. 2022. <em>Theoretical
+      Amounts of Water to Put Out Forest Fires</em>. Canadian Forest
+      Service Information Report BC-X-458.</li>
+      <li>Wheatley, M.J. 2024. <em>Forest Fire Suppression Effectiveness
+      in the Canadian Boreal Forest</em>. PhD thesis, University of
+      Toronto.</li>
+      <li>McFayden, C.B., Wotton, B.M., Robinson, J.W., et al. 2023.
+      <em>Reference Guide to the Drop Effectiveness of Skimmer and
+      Rotary Wing Airtankers</em>. Canadian Forest Service Information
+      Report GLC-X-35.</li>
+      <li>Martell, D.L. 1982. A review of operational research studies
+      in forest fire management. <em>Canadian Journal of Forest
+      Research</em> 12: 119–140.</li>
+      <li>Podur, J.J., and Martell, D.L. 2007. A simulation model of the
+      growth and suppression of large forest fires in Ontario.
+      <em>International Journal of Wildland Fire</em> 16: 285–294.</li>
+      </ul>
+      <p><strong>Contact</strong></p>
+      <p>Gregory Paradis, P.Eng., PhD — UBC FRESH Lab<br />
+      <a href="mailto:gregory.paradis@ubc.ca"
+      class="email">gregory.paradis@ubc.ca</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span><a href="../">FRESH Fire Studio</a> · UBC FRESH Lab</span>
+    <span>
+      <a href="index.html">SOPFEU introduction</a>
+       · <a href="files/sopfeu-note-en.pdf">PDF</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

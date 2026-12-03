@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRESH Fire Studio et WS4 · SOPFEU · FRESH Fire Studio</title>
+<meta name="description" content="Note d'introduction sur FRESH Fire
+Studio et WS4 pour la SOPFEU.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="../"><span class="mark"></span> FRESH Fire Studio</a>
+    <nav class="head-nav">
+      <a href="index.html">SOPFEU</a>
+      <a href="note-en.html">English</a>
+      <a class="pdf" href="files/sopfeu-note-fr.pdf">PDF</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="doc-head">
+    <div class="kicker">Note d'introduction · Décembre 2026</div>
+    <h1>FRESH Fire Studio et WS4</h1>
+    <p class="subtitle">Un banc d’essai ouvert pour la propagation, la
+lutte et la planification des incendies de forêt</p>
+    <p class="byline">UBC FRESH Lab — Faculty of Forestry &amp;
+Environmental Stewardship</p>
+  </div>
+
+  <div class="layout with-toc">
+        <aside class="toc">
+      <div class="toc-title">Sommaire</div>
+      <ul>
+      <li><a href="#en-bref" id="toc-en-bref">En bref</a></li>
+      <li><a href="#le-contexte" id="toc-le-contexte">1. Le
+      contexte</a></li>
+      <li><a href="#la-plateforme-en-cinq-couches"
+      id="toc-la-plateforme-en-cinq-couches">2. La plateforme en cinq
+      couches</a></li>
+      <li><a href="#ce-que-nous-avons-déjà-démontré"
+      id="toc-ce-que-nous-avons-déjà-démontré">3. Ce que nous avons déjà
+      démontré</a></li>
+      <li><a href="#la-simulation-et-loptimisation-de-la-lutte"
+      id="toc-la-simulation-et-loptimisation-de-la-lutte">4. La
+      simulation et l’optimisation de la lutte</a></li>
+      <li><a href="#pourquoi-la-sopfeu-pourquoi-maintenant"
+      id="toc-pourquoi-la-sopfeu-pourquoi-maintenant">5. Pourquoi la
+      SOPFEU, pourquoi maintenant</a></li>
+      <li><a href="#quatre-pistes-de-collaboration"
+      id="toc-quatre-pistes-de-collaboration">6. Quatre pistes de
+      collaboration</a></li>
+      <li><a href="#données-gouvernance-et-propriété"
+      id="toc-données-gouvernance-et-propriété">7. Données, gouvernance
+      et propriété</a></li>
+      <li><a href="#prochaines-étapes" id="toc-prochaines-étapes">8.
+      Prochaines étapes</a></li>
+      <li><a href="#annexe-a-ce-que-le-système-ne-fait-pas"
+      id="toc-annexe-a-ce-que-le-système-ne-fait-pas">Annexe A — Ce que
+      le système ne fait pas</a></li>
+      <li><a href="#annexe-b-références-et-liens"
+      id="toc-annexe-b-références-et-liens">Annexe B — Références et
+      liens</a></li>
+      </ul>
+    </aside>
+        <article class="doc-body">
+      <p><strong>Destinataire :</strong> SOPFEU (Société de protection
+      des forêts contre le feu) — Service de l’innovation scientifique
+      et technologique</p>
+      <p><strong>Objet :</strong> Note d’introduction et pistes de
+      collaboration</p>
+      <p><strong>Version :</strong> 1.0 — document de travail</p>
+      <h2 id="en-bref">En bref</h2>
+      <ul>
+      <li><strong>La plateforme.</strong> FRESH Fire Studio est une
+      plateforme publique de reconstitution 3D déterministe de feux de
+      forêt canadiens. Elle est alimentée par WS4, le modèle de paysage
+      forestier spatialement explicite du UBC FRESH Lab, et par le noyau
+      de comportement du feu FBP : Rothermel pour le feu de surface, Van
+      Wagner pour la couronne, les indices forêt-météo (FWI) et une
+      propagation Huygens sur grille.</li>
+      <li><strong>Ce qui est démontré.</strong> Le noyau reproduit les
+      cas standard Rothermel/Anderson et FBP/cffdrs. Six feux publics
+      sont reconstitués en 3D. Un module de lutte explore déjà les
+      lignes d’arrêt, les largages, les cycles d’aéronefs, la
+      persistance de l’eau et les percées.</li>
+      <li><strong>Ce qui ne l’est pas.</strong> Le module de lutte est
+      un banc d’essai de recherche, pas un outil opérationnel. Il ne
+      prédit pas l’issue d’une intervention réelle et n’est pas calibré
+      pour le Québec.</li>
+      <li><strong>Pourquoi la SOPFEU.</strong> Le Québec apporte des
+      feux, des combustibles, une météo et des opérations qui manquent à
+      nos cas actuels. Un partenariat permettrait de confronter le
+      modèle à des données réelles et de développer un outil utile,
+      ouvert et auditable.</li>
+      <li><strong>Prochaine étape.</strong> Une rencontre technique de
+      60 à 90 minutes pour choisir un ou deux feux québécois et définir
+      un premier livrable de 4 à 6 mois.</li>
+      </ul>
+      <h2 id="le-contexte">1. Le contexte</h2>
+      <p>Les décisions de gestion des incendies sont de plus en plus
+      difficiles : saisons extrêmes, interfaces périurbaines, ressources
+      limitées, changement climatique. Les organisations doivent choisir
+      où intervenir, avec quels moyens et à quel moment, souvent avec
+      des modèles propriétaires ou des outils qui ne permettent pas
+      d’inspecter les hypothèses.</p>
+      <p>La modélisation du feu existe déjà et elle est mature à
+      plusieurs égards : FBP, FSim, Prometheus, FireSTARR et Cell2Fire,
+      entre autres. Le manque n’est pas un nouveau modèle de
+      propagation. Le manque est une chaîne ouverte et auditable qui va
+      des données publiques ou partenaires à la propagation, aux effets
+      de la lutte, à la planification du paysage et à la communication
+      3D, avec des résultats reproductibles, des incertitudes explicites
+      et des échecs documentés.</p>
+      <p>La question de recherche est donc la suivante : dans quelle
+      mesure un tel banc d’essai peut-il aider une organisation comme la
+      SOPFEU à comparer des stratégies de lutte et d’aménagement, sans
+      surestimer ce que la science permet de prédire ?</p>
+      <h2 id="la-plateforme-en-cinq-couches">2. La plateforme en cinq
+      couches</h2>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Couche</th>
+      <th>Ce qu’elle fait</th>
+      <th>État actuel</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1. Comportement et propagation</td>
+      <td>FBP, Rothermel, couronne Van Wagner, FWI, Huygens</td>
+      <td>Validé sur cas standard ; limites à l’échelle de
+      l’événement</td>
+      </tr>
+      <tr class="even">
+      <td>2. Effets de la lutte</td>
+      <td>Lignes, largages, eau, décroissance, percées</td>
+      <td>Prototype de recherche</td>
+      </tr>
+      <tr class="odd">
+      <td>3. Logistique et décision</td>
+      <td>Déplacements, files, cycles, ressources</td>
+      <td>Prototype ; optimisation à venir</td>
+      </tr>
+      <tr class="even">
+      <td>4. Paysage et planification</td>
+      <td>WS4, régime de feu, risque, optimisation</td>
+      <td>Mûr pour la planification forestière ; intégration du feu à
+      venir</td>
+      </tr>
+      <tr class="odd">
+      <td>5. Visualisation et communication</td>
+      <td>Reconstitution 3D, périmètre observé vs modélisé</td>
+      <td>Public ; outil de communication, pas de prédiction</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="comportement-et-propagation">2.1 Comportement et
+      propagation</h3>
+      <p>Le noyau FBP (Système canadien de prédiction du comportement
+      des feux de forêt) implémente le feu de surface Rothermel, le feu
+      de couronne Van Wagner, les indices forêt-météo (FWI) et une
+      propagation Huygens sur grille. Chaque cellule est évaluée à
+      partir du combustible, de la météo, de la pente et de l’aspect ;
+      le front est l’enveloppe des temps d’arrivée. Le modèle est
+      déterministe et reproductible.</p>
+      <p>Le noyau a été validé contre les cas standard
+      Rothermel/Anderson et FBP/cffdrs, puis comparé à des feux
+      observés, dont Dogrib 2001. Les comparaisons d’événements restent
+      modestes, avec un IoU de l’ordre de 0,2 sur Dogrib, ce qui est
+      cohérent avec l’état de l’art publié. Nous ne présentons pas un
+      IoU élevé comme preuve de compétence opérationnelle.</p>
+      <h3 id="effets-de-la-lutte">2.2 Effets de la lutte</h3>
+      <p>Le module de lutte représente des événements temporels : lignes
+      d’arrêt construites, tenues, percées ou abandonnées ; largages
+      d’eau ou de retardant avec géométrie, profondeur, pénétration de
+      la canopée et décroissance ; cycles d’aéronefs ; files d’attente ;
+      profondeur requise ; et effets locaux sur le taux de
+      propagation.</p>
+      <p>Les paramètres d’effet proviennent de la littérature : Wheatley
+      (2024) pour les réductions de taux de propagation, d’intensité et
+      les temps de tenue ; McFayden et al. (2023) pour les contours de
+      largage, l’empilement et les critères de percée ; Van Wagner et
+      Taylor (2022) pour les profondeurs d’eau théoriques. Ces
+      paramètres sont traités comme des plages d’incertitude, pas comme
+      des constantes.</p>
+      <h3 id="logistique-et-décision">2.3 Logistique et décision</h3>
+      <p>Un prototype déterministe de répartition et d’affectation
+      existe déjà : il calcule les déplacements, les temps de service,
+      les fenêtres de disponibilité, les retards et l’utilisation des
+      ressources. La prochaine étape est un moteur à événements discrets
+      avec bases, sources d’eau, ravitaillement, relèves, contraintes de
+      sécurité et incidents concurrents. Ce moteur alimentera
+      l’optimisation des ressources et des tactiques.</p>
+      <h3 id="paysage-et-planification">2.4 Paysage et
+      planification</h3>
+      <p>WS4 (Wood Supply Simulation System) est un modèle de paysage
+      forestier spatialement explicite : les fragments sont les unités
+      de décision, les blocs sont agrégés à l’exécution, et l’adjacence,
+      la structure spatiale des peuplements et l’accès routier sont pris
+      en compte dans la simulation et l’optimisation. Il possède un
+      moteur d’optimisation mûr pour les calendriers de récolte et les
+      cibles spatiales, avec réévaluation exacte ; l’accélération GPU
+      fait partie de l’architecture de recherche Fresh Solutions.</p>
+      <p>Le feu y entre comme source d’événements et de risque.
+      L’optimisation intégrant le feu (« fire-aware ») n’est pas encore
+      supportée : dans le scénario de territoire actuel, l’objectif
+      reste la récolte, et une répétition sans le feu donne le même
+      calendrier. C’est une frontière que nous documentons
+      explicitement, et non une capacité que nous revendiquons.</p>
+      <h3 id="visualisation-et-communication">2.5 Visualisation et
+      communication</h3>
+      <p>FRESH Fire Studio ajoute une couche 3D : paysage, combustibles,
+      terrain, arbres synthétiques, flammes, fumée, états des arbres et
+      comparaison entre périmètre observé et périmètre modélisé. La
+      reconstitution est déterministe et peut être scrutée, mise en
+      pause et comparée.</p>
+      <figure>
+      <img src="assets/vri-pilot.jpg" style="width:75.0%"
+      alt="Reconstitution 3D d’un paysage pilote VRI en Colombie-Britannique. La couche d’arbres est synthétique ; les couleurs distinguent les états des arbres (vivants, brûlés, consumés)." />
+      <figcaption aria-hidden="true">Reconstitution 3D d’un paysage
+      pilote VRI en Colombie-Britannique. La couche d’arbres est
+      synthétique ; les couleurs distinguent les états des arbres
+      (vivants, brûlés, consumés).</figcaption>
+      </figure>
+      <p>La couche d’arbres est synthétique et la reconstitution n’est
+      pas une prédiction opérationnelle. C’est un outil de communication
+      et d’inspection, utile pour expliquer un scénario, un résultat ou
+      une limite.</p>
+      <h2 id="ce-que-nous-avons-déjà-démontré">3. Ce que nous avons déjà
+      démontré</h2>
+      <h3 id="validation-du-noyau">3.1 Validation du noyau</h3>
+      <p>Les cas standard passent : Rothermel/Anderson, FBP/cffdrs,
+      couronne Van Wagner et ellipse de croissance. La comparaison avec
+      Dogrib est un test d’événement distinct. Ces tests sont
+      nécessaires mais ne suffisent pas à valider un paysage. Les
+      comparaisons d’événements restent dans l’enveloppe publiée, avec
+      des biais de superficie et de périmètre importants.</p>
+      <h3 id="le-cas-2003_526">3.2 Le cas 2003_526</h3>
+      <p>Le cas 2003_526 est un feu de 520 ha observé. En brûlage libre,
+      le modèle remplit le bassin combustible et atteint 5 325 ha. C’est
+      un résultat négatif important : le modèle ne contient pas le feu,
+      parce que la lutte n’est pas dans le noyau. C’est précisément le
+      problème que le module de lutte cherche à représenter.</p>
+      <p>Une mission réaliste de 21 sorties et 126 000 L ne change pas
+      la superficie finale : elle reste à 5 325 ha. La ligne est trop
+      courte, trop mince ou mal placée ; les flancs restent ouverts ;
+      l’eau s’évapore. Une barrière de contrôle synthétique de 20
+      cellules, maintenue en permanence, réduit la superficie à 3 575
+      ha. Le message est clair : lorsque la géométrie est suffisante, le
+      module d’effet répond ; lorsque la géométrie ne l’est pas, le
+      résultat est un échec de placement, pas un échec du noyau.</p>
+      <p>Un scénario à 12 aéronefs et 228 sorties mouille entièrement la
+      ligne avant l’arrivée, mais l’eau n’est efficace que pendant 17 à
+      18 minutes ; toutes les cellules cèdent après expiration. Pour
+      maintenir une ligne par réhumectage, les bornes inférieures des
+      cas réussis vont de 54 à 65 aéronefs, avec un approvisionnement
+      continu parfait. Ce sont des résultats diagnostiques, pas des
+      plans opérationnels, mais ils montrent le type de question que le
+      banc d’essai peut éclairer.</p>
+      <h3 id="optimisation">3.3 Optimisation</h3>
+      <p>Le moteur WS4 optimise déjà des calendriers de récolte à grande
+      échelle, avec des centaines de milliers de blocs, des contraintes
+      spatiales, des cibles et une réévaluation exacte. Dans le scénario
+      de territoire, le feu est une source d’événements, mais l’objectif
+      reste la récolte.</p>
+      <p>La frontière actuelle est donc nette : nous savons optimiser le
+      paysage, pas encore la lutte. La prochaine étape consiste à mettre
+      les décisions de lutte dans la boucle d’optimisation, avec des
+      objectifs explicites et des contraintes opérationnelles.</p>
+      <h2 id="la-simulation-et-loptimisation-de-la-lutte">4. La
+      simulation et l’optimisation de la lutte</h2>
+      <p>Le programme de développement se divise en trois étapes.</p>
+      <table>
+      <colgroup>
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      <col style="width: 33%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Étape</th>
+      <th>Contenu</th>
+      <th>État</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>1. Contrat et effets</td>
+      <td>Scénarios, lignes, largages, eau, décroissance, percées</td>
+      <td>Prototype</td>
+      </tr>
+      <tr class="even">
+      <td>2. Logistique</td>
+      <td>Bases, sources d’eau, cycles, files, ravitaillement, relèves,
+      sécurité</td>
+      <td>En développement</td>
+      </tr>
+      <tr class="odd">
+      <td>3. Optimisation</td>
+      <td>Ressources, moment, placement, flotte, horizon glissant,
+      visualisation 3D</td>
+      <td>À construire</td>
+      </tr>
+      </tbody>
+      </table>
+      <p>L’optimisation visera des objectifs explicites et multiples :
+      superficie brûlée à un horizon donné, temps de maîtrise
+      (containment), volume d’eau ou de retardant, risque résiduel, coût
+      et respect des contraintes de sécurité. Les résultats seront des
+      scénarios comparés sous incertitude, pas un « optimum »
+      unique.</p>
+      <p>L’architecture d’optimisation est celle de WS4 et de Fresh
+      Solutions : état compilé, évaluateur exact, recherche hybride
+      CPU/GPU et réévaluation exacte de chaque solution. Elle a été
+      démontrée sur des problèmes de grande taille. Nous voulons
+      l’appliquer à la logistique de lutte, où les décisions sont
+      séquentielles, spatiales et soumises à des ressources
+      limitées.</p>
+      <h2 id="pourquoi-la-sopfeu-pourquoi-maintenant">5. Pourquoi la
+      SOPFEU, pourquoi maintenant</h2>
+      <p>Le Québec n’est pas la Colombie-Britannique. Les combustibles,
+      la météo, la topographie, les pratiques de lutte, la flotte et les
+      contraintes opérationnelles diffèrent. Nos cas actuels sont
+      canadiens, mais ils ne sont pas québécois.</p>
+      <p>Un partenariat avec la SOPFEU apporterait :</p>
+      <ul>
+      <li>des feux de référence et des données opérationnelles ;</li>
+      <li>une expertise sur les tactiques, les ressources et les
+      décisions ;</li>
+      <li>un terrain d’essai pour la calibration et la validation ;</li>
+      <li>des questions de recherche pertinentes et un ancrage
+      terrain.</li>
+      </ul>
+      <p>En retour, la SOPFEU obtiendrait :</p>
+      <ul>
+      <li>un banc d’essai indépendant et ouvert pour comparer des
+      scénarios ;</li>
+      <li>un outil de formation et de retour d’expérience ;</li>
+      <li>une capacité d’analyse de la logistique et des ressources
+      ;</li>
+      <li>un levier pour des subventions et des collaborations ;</li>
+      <li>aucune dépendance à un fournisseur propriétaire.</li>
+      </ul>
+      <h2 id="quatre-pistes-de-collaboration">6. Quatre pistes de
+      collaboration</h2>
+      <table>
+      <colgroup>
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      <col style="width: 25%" />
+      </colgroup>
+      <thead>
+      <tr class="header">
+      <th>Piste</th>
+      <th>Question</th>
+      <th>Premier livrable</th>
+      <th>Horizon</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr class="odd">
+      <td>A. Benchmark québécois</td>
+      <td>Le modèle reproduit-il adéquatement deux ou trois feux du
+      Québec ?</td>
+      <td>Rapport de benchmark et reconstitution 3D</td>
+      <td>4 à 6 mois</td>
+      </tr>
+      <tr class="even">
+      <td>B. Logistique de lutte</td>
+      <td>Quelles ressources, quels délais et quels placements
+      contiennent un feu ?</td>
+      <td>Simulateur de scénarios et prototype d’optimisation</td>
+      <td>6 à 12 mois</td>
+      </tr>
+      <tr class="odd">
+      <td>C. Formation et communication</td>
+      <td>La reconstitution 3D peut-elle appuyer les retours
+      d’expérience et les briefings ?</td>
+      <td>Module de reconstitution et atelier</td>
+      <td>3 à 6 mois</td>
+      </tr>
+      <tr class="even">
+      <td>D. Paysage et traitements</td>
+      <td>Où traiter le combustible pour réduire le risque à l’échelle
+      du paysage ?</td>
+      <td>Analyse de scénarios de traitements</td>
+      <td>12 à 18 mois</td>
+      </tr>
+      </tbody>
+      </table>
+      <h3 id="a.-benchmark-québécois">A. Benchmark québécois</h3>
+      <p>Nous proposons de choisir deux ou trois feux récents,
+      représentatifs de conditions et de tailles différentes, et de les
+      reconstituer avec les données disponibles : périmètres, ignition,
+      météo, combustible, terrain et, si possible, actions de lutte. Une
+      partie du travail consistera à adapter les règles de conversion
+      des données écoforestières québécoises vers les types de
+      combustible FBP, et à vérifier la sensibilité des résultats à ces
+      règles. L’objectif n’est pas de « gagner » un concours d’IoU, mais
+      de comprendre les biais, les sensibilités et les conditions dans
+      lesquelles le modèle est utile.</p>
+      <h3 id="b.-logistique-de-lutte">B. Logistique de lutte</h3>
+      <p>C’est la piste la plus directement liée à la prochaine étape de
+      développement. Il s’agit d’encoder les ressources, les bases, les
+      sources d’eau, les cycles, les règles de sécurité et les priorités
+      de la SOPFEU dans un scénario, puis de simuler et d’optimiser des
+      choix de déploiement. Les questions typiques : combien d’aéronefs,
+      à quel moment, sur quel segment, avec quelle rotation, et avec
+      quel niveau de confiance ?</p>
+      <h3 id="c.-formation-et-communication">C. Formation et
+      communication</h3>
+      <p>La reconstitution 3D peut servir à expliquer un feu, un
+      scénario ou une décision. Elle peut aussi appuyer des retours
+      d’expérience et des briefings auprès de partenaires ou de
+      communautés. La condition est de distinguer clairement ce qui est
+      observé, ce qui est simulé et ce qui est illustratif.</p>
+      <h3 id="d.-paysage-et-traitements">D. Paysage et traitements</h3>
+      <p>À plus long terme, le banc d’essai peut relier la lutte à la
+      planification du paysage : traitements de combustible, coupures de
+      combustible, accès, risque résiduel. Cette piste rejoint la
+      capacité actuelle de WS4 en optimisation spatiale et la
+      calibration du régime de feu.</p>
+      <h2 id="données-gouvernance-et-propriété">7. Données, gouvernance
+      et propriété</h2>
+      <p>Notre politique par défaut est simple :</p>
+      <ul>
+      <li>données publiques seulement dans les dépôts publics ;</li>
+      <li>données partenaires dans une instance privée, sous convention
+      de partage ;</li>
+      <li>aucun transfert de données brutes sans accord écrit ;</li>
+      <li>validation des résultats par le partenaire avant toute
+      publication ;</li>
+      <li>reconnaissance et co-signature selon les règles du
+      laboratoire.</li>
+      </ul>
+      <p>Les données peuvent rester chez la SOPFEU ou être hébergées à
+      UBC, dans un environnement cloisonné. Les documents sensibles ne
+      sont pas publiés. Les questions autochtones et les données de
+      territoires sont traitées selon les principes de consentement
+      libre, préalable et éclairé, et avec les communautés
+      concernées.</p>
+      <p>Le code est ouvert, mais cela ne signifie pas que les données
+      le sont. La séparation entre code public, données partenaires et
+      résultats publiés est explicite dans notre façon de
+      travailler.</p>
+      <p>Pour un premier pilote, les données les plus utiles seraient
+      :</p>
+      <ul>
+      <li>les périmètres observés et leur progression temporelle ;</li>
+      <li>le point et l’heure d’ignition ;</li>
+      <li>la météo horaire ou journalière ;</li>
+      <li>la carte écoforestière et les types de combustible ;</li>
+      <li>le modèle numérique de terrain ;</li>
+      <li>le journal des ressources et des actions (type, heure,
+      position, volume) ;</li>
+      <li>les heures de maîtrise et la localisation des lignes.</li>
+      </ul>
+      <p>Les données manquantes peuvent être remplacées par des valeurs
+      publiques ou des scénarios, mais la qualité du benchmark en
+      dépend.</p>
+      <h2 id="prochaines-étapes">8. Prochaines étapes</h2>
+      <p>Nous proposons la séquence suivante :</p>
+      <ol type="1">
+      <li>Une rencontre technique de 60 à 90 minutes, avec le Service de
+      l’innovation scientifique et technologique et, si pertinent, les
+      opérations.</li>
+      <li>Le choix d’un ou deux feux québécois et un audit rapide des
+      données disponibles.</li>
+      <li>La définition d’un pilote de 4 à 6 mois, avec livrables,
+      responsabilités et critères de réussite.</li>
+      <li>Une convention de partage de données et, si l’adéquation est
+      bonne, une demande de subvention conjointe.</li>
+      </ol>
+      <p>Quelques questions à discuter dès la première rencontre :</p>
+      <ul>
+      <li>Quels feux sont les plus représentatifs pour la SOPFEU ?</li>
+      <li>Quelles données sont disponibles, à quel niveau de détail et
+      sous quelles conditions ?</li>
+      <li>Quel problème décisionnel prioriser : attaque initiale,
+      soutien aérien, gestion de la flotte, formation ?</li>
+      <li>Quel niveau de fidélité et quel horizon de décision sont
+      utiles ?</li>
+      <li>Qui sont les experts métier qui pourraient valider les
+      scénarios ?</li>
+      </ul>
+      <h2 id="annexe-a-ce-que-le-système-ne-fait-pas">Annexe A — Ce que
+      le système ne fait pas</h2>
+      <ul>
+      <li>Ce n’est pas un système de prédiction opérationnelle en temps
+      réel.</li>
+      <li>Ce n’est pas un modèle validé de l’efficacité de la lutte au
+      Québec.</li>
+      <li>Ce n’est pas un remplacement du jugement professionnel de la
+      SOPFEU.</li>
+      <li>Ce n’est pas un modèle couplé feu-atmosphère.</li>
+      <li>Le transport de brandons et la projection de brandons
+      (spotting) sont des approximations de criblage, désactivées par
+      défaut.</li>
+      <li>La couche d’arbres est synthétique ; elle ne représente pas un
+      inventaire mesuré.</li>
+      <li>Les pertes de structures, l’évacuation et les impacts sur la
+      santé sont des couches adjacentes, pas des sorties du modèle de
+      lutte.</li>
+      <li>L’optimisation intégrant le feu et l’optimisation de la
+      logistique de lutte sont des directions de recherche, pas des
+      produits livrés.</li>
+      </ul>
+      <h2 id="annexe-b-références-et-liens">Annexe B — Références et
+      liens</h2>
+      <p><strong>Liens</strong></p>
+      <ul>
+      <li>FRESH Fire Studio : <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/</a></li>
+      <li>Pilote VRI (paysage réel, arbres synthétiques) : <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/pilot-vri.html"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/pilot-vri.html</a></li>
+      <li>Étude de cas sur la lutte : <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/static/p179-case-study.pdf"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/static/p179-case-study.pdf</a></li>
+      <li>Visualisation diagnostique de la lutte : <a
+      href="https://ubc-fresh.github.io/fresh-fire-studio/suppression/"
+      class="uri">https://ubc-fresh.github.io/fresh-fire-studio/suppression/</a></li>
+      <li>Code du studio : <a
+      href="https://github.com/UBC-FRESH/fresh-fire-studio"
+      class="uri">https://github.com/UBC-FRESH/fresh-fire-studio</a></li>
+      <li>Code de WS4 : <a href="https://github.com/UBC-FRESH/ws4"
+      class="uri">https://github.com/UBC-FRESH/ws4</a></li>
+      </ul>
+      <p><strong>Références principales</strong></p>
+      <ul>
+      <li>Forestry Canada Fire Danger Group. 1992. <em>Development and
+      structure of the Canadian Forest Fire Behavior Prediction
+      System</em>. Information Report ST-X-3.</li>
+      <li>Rothermel, R.C. 1972. <em>A mathematical model for predicting
+      fire spread in wildland fuels</em>. USDA Forest Service Research
+      Paper INT-115.</li>
+      <li>Van Wagner, C.E. 1977. Conditions for the start and spread of
+      crown fire. <em>Canadian Journal of Forest Research</em> 7:
+      23–34.</li>
+      <li>Van Wagner, C.E., et Taylor, S.W. 2022. <em>Theoretical
+      Amounts of Water to Put Out Forest Fires</em>. Canadian Forest
+      Service Information Report BC-X-458.</li>
+      <li>Wheatley, M.J. 2024. <em>Forest Fire Suppression Effectiveness
+      in the Canadian Boreal Forest</em>. PhD thesis, University of
+      Toronto.</li>
+      <li>McFayden, C.B., Wotton, B.M., Robinson, J.W., et al. 2023.
+      <em>Reference Guide to the Drop Effectiveness of Skimmer and
+      Rotary Wing Airtankers</em>. Canadian Forest Service Information
+      Report GLC-X-35.</li>
+      <li>Martell, D.L. 1982. A review of operational research studies
+      in forest fire management. <em>Canadian Journal of Forest
+      Research</em> 12: 119–140.</li>
+      <li>Podur, J.J., et Martell, D.L. 2007. A simulation model of the
+      growth and suppression of large forest fires in Ontario.
+      <em>International Journal of Wildland Fire</em> 16: 285–294.</li>
+      </ul>
+      <p><strong>Contact</strong></p>
+      <p>Gregory Paradis, P.Eng., PhD — UBC FRESH Lab<br />
+      <a href="mailto:gregory.paradis@ubc.ca"
+      class="email">gregory.paradis@ubc.ca</a></p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="foot-inner">
+    <span><a href="../">FRESH Fire Studio</a> · UBC FRESH Lab</span>
+    <span>
+      <a href="index.html">SOPFEU introduction</a>
+       · <a href="files/sopfeu-note-fr.pdf">PDF</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>
