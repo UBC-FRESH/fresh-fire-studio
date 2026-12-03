@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lecture · Rolling-horizon planning with recourse</title>
+<meta name="description" content="Lecture notes on deterministic forest planning, stochastic disturbance and rolling-horizon re-planning with recourse.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark"></span>
+      <span class="brand-text"><strong>FRST 422</strong><small>Forest estate modelling · UBC FRESH Lab</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="../">FRESH Fire Studio</a>
+      <a href="index.html#lab">Lab</a>
+      <a href="lecture.html">Lecture</a>
+      <a href="index.html#notes">Notes</a>
+      <span class="pill">Browser only · no local software</span>
+    </nav>
+  </div>
+</header>
+
+<main class="lecture-page">
+  <section class="lecture-hero">
+    <div class="kicker">FRST 422 · final lecture</div>
+    <h1>Rolling-horizon planning with <em>recourse</em>.</h1>
+    <p class="lede">How do you plan a 200-year wood supply when blowdown and fire can rewrite the inventory between decisions? You plan, observe, and plan again.</p>
+    <div class="hero-actions">
+      <a class="btn primary" href="index.html#lab">Open the interactive lab</a>
+      <a class="btn" href="index.html">Back to the overview</a>
+    </div>
+  </section>
+
+  <article class="lecture-body">
+    <section>
+      <div class="kicker">1 · The deterministic plan</div>
+      <h2>A plan is an optimum for an assumed world.</h2>
+      <p>A forest estate model represents the land base as stands or blocks, each with an area, age, species, yield curve and management eligibility. A deterministic planner chooses a schedule of treatments over a horizon — here, 20 ten-year periods — to meet objectives and constraints.</p>
+      <p>Typical constraints are a minimum harvest age, an even-flow band, a growing-stock floor, spatial adjacency or green-up, and a non-declining harvest profile. The planner can be an LP, a MIP, a metaheuristic, or a structured greedy heuristic. In every case, the output is a schedule that is optimal or feasible <em>for the model as specified at year 0</em>.</p>
+      <div class="formula">
+        <span class="formula-label">Deterministic problem</span>
+        choose <b>u</b><sub>0</sub>, …, <b>u</b><sub>T−1</sub> to maximize <b>F</b>(<b>x</b><sub>0</sub>, <b>u</b><sub>0</sub>, …, <b>u</b><sub>T−1</sub>)<br>
+        subject to <b>x</b><sub>t+1</sub> = <b>f</b>(<b>x</b><sub>t</sub>, <b>u</b><sub>t</sub>) and operational constraints.
+      </div>
+      <p>The critical assumption is hidden in the transition equation: <b>x</b><sub>t+1</sub> = <b>f</b>(<b>x</b><sub>t</sub>, <b>u</b><sub>t</sub>). The future state depends only on the current state and the planned treatment. There is no surprise.</p>
+    </section>
+
+    <section>
+      <div class="kicker">2 · The disturbance</div>
+      <h2>Blowdown and fire change the state equation.</h2>
+      <p>A natural disturbance is an unplanned event that changes the inventory between decision epochs. A blowdown can kill a fraction of the merchantable volume in a spatial cluster. A fire can do the same and, at high severity, replace the stand. Both create salvage, and both change the age-class map that the next plan inherits.</p>
+      <div class="formula">
+        <span class="formula-label">State with disturbance</span>
+        <b>x</b><sub>t+1</sub> = <b>f</b>(<b>x</b><sub>t</sub>, <b>u</b><sub>t</sub>, <b>d</b><sub>t</sub>)<br>
+        <b>d</b><sub>t</sub> is a random event: type, location, size, severity, salvage.
+      </div>
+      <p>A fixed plan does not observe <b>d</b><sub>t</sub>. It continues to execute the year-0 schedule on a landscape that no longer matches the one used to build it. The plan may harvest blocks that were damaged, miss the target because volume is gone, or leave salvage on site. The issue is not that the original plan was “bad.” It was optimal for a world that did not happen.</p>
+    </section>
+
+    <section>
+      <div class="kicker">3 · The method</div>
+      <h2>Rolling horizon, iterative re-planning, recourse.</h2>
+      <p>Rolling-horizon planning replaces one big plan with a sequence of smaller plans. At each decision epoch, the planner observes the current state, re-solves the remaining horizon, implements only the first period, and then repeats. The later decisions can respond to the uncertainty that has been revealed. That is the <strong>recourse</strong>.</p>
+
+      <div class="loop" aria-label="Rolling-horizon loop">
+        <div class="loop-step"><b>1. Observe</b><span>current inventory, age classes, volumes, salvage</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>2. Re-solve</b><span>optimize the remaining horizon with today’s information</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>3. Commit</b><span>implement only the next period’s decisions</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>4. Advance</b><span>grow, disturb, observe again</span></div>
+      </div>
+
+      <div class="formula">
+        <span class="formula-label">Rolling-horizon policy</span>
+        for t = 0, 1, …, T−1:<br>
+        &nbsp;&nbsp;observe <b>x</b><sub>t</sub><br>
+        &nbsp;&nbsp;solve <b>u</b><sub>t..T−1</sub> = argmax <b>F</b>(<b>x</b><sub>t</sub>, <b>u</b><sub>t..T−1</sub>)<br>
+        &nbsp;&nbsp;implement only <b>u</b><sub>t</sub><br>
+        &nbsp;&nbsp;<b>x</b><sub>t+1</sub> = <b>f</b>(<b>x</b><sub>t</sub>, <b>u</b><sub>t</sub>, <b>d</b><sub>t</sub>)
+      </div>
+
+      <p>The horizon can be the full remaining horizon, as in this lab, or a shorter rolling window. The trade-off is computational: a longer horizon sees more future consequences; a shorter horizon re-solves faster and is more responsive. The policy is not a single schedule. It is a rule for making the next decision.</p>
+    </section>
+
+    <section>
+      <div class="kicker">4 · The experiment</div>
+      <h2>Same landscape, same events, two policies.</h2>
+      <p>The lab uses the AFRF Gavin Lake block from the public WS4 instance: 2,907 blocks, 6,315 ha, 1.42 million m³ of initial growing stock. The horizon is 200 years in 20 ten-year periods. The minimum harvest age is 80 years. The target is 185,000 m³ per period, the WS4 first-guess LTSY target for this estate.</p>
+      <p>The disturbance sequence is seeded. Each event has a type, a spatial cluster, an area, a severity and a salvage rate. The static policy solves once at year 0 and never updates. The rolling policy observes every event and re-solves the remaining horizon before committing the next period. Both policies see exactly the same event sequence, so the comparison isolates the value of recourse.</p>
+      <div class="two-col">
+        <div class="panel prose">
+          <h3>Static plan</h3>
+          <ul>
+            <li>solve the 20-period schedule at year 0;</li>
+            <li>execute the fixed schedule period by period;</li>
+            <li>disturbance changes the volume actually harvested;</li>
+            <li>no substitution, no re-timing, no re-targeting.</li>
+          </ul>
+        </div>
+        <div class="panel prose">
+          <h3>Rolling horizon</h3>
+          <ul>
+            <li>observe the state at the start of each period;</li>
+            <li>re-solve the remaining horizon;</li>
+            <li>commit only the current period;</li>
+            <li>repeat after the next disturbance.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="kicker">5 · Reading the result</div>
+      <h2>What would “better” mean?</h2>
+      <p>The lab reports several metrics because there is no single definition of success. A policy can harvest more total volume but end with less growing stock. It can hit the periodic target more often but cost more to administer. It can recover more salvage but leave less standing capital for the next rotation.</p>
+      <div class="question-list">
+        <div><b>Total harvest</b><span>Did the policy capture more of the available volume over 200 years?</span></div>
+        <div><b>Minimum period harvest</b><span>How bad is the worst decade? This is often the operational constraint.</span></div>
+        <div><b>Periods below target</b><span>How often does the policy miss the wood-supply commitment?</span></div>
+        <div><b>Ending growing stock</b><span>What capital is left for the next horizon?</span></div>
+        <div><b>Salvage and lost volume</b><span>How much disturbed timber reached the mill, and how much was left on site?</span></div>
+      </div>
+      <p>In the default run, rolling re-planning raises total harvest and cuts target shortfalls, but it also ends with less growing stock. That is a trade-off, not a free lunch. The point of the lecture is to make the trade-off visible and discuss which objective matters for the decision at hand.</p>
+    </section>
+
+    <section>
+      <div class="kicker">6 · Discussion</div>
+      <h2>Questions for the class.</h2>
+      <ol class="discussion">
+        <li>Is the fixed plan “wrong” at year 0? What would you have to believe for it to be the right plan?</li>
+        <li>When does re-planning help most: frequent small events, rare large events, or correlated events?</li>
+        <li>What is the operational cost of changing the plan every period? Who bears it?</li>
+        <li>Should the target be a hard constraint, a soft penalty, or a range? How does that change the comparison?</li>
+        <li>What would happen if salvage were not possible, or if salvage capacity were limited?</li>
+        <li>What does “adaptive management” mean here, and what would it require from the institution?</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="kicker">7 · Boundaries</div>
+      <h2>What this demonstration is not.</h2>
+      <div class="panel prose">
+        <ul>
+          <li>It is a teaching model, not an operational forecast.</li>
+          <li>The harvest scheduler is a deterministic volume-ranked heuristic, not a formal MIP and not the full WS4 optimizer.</li>
+          <li>The disturbance generator is a scenario device, not a calibrated Gavin Lake blowdown or fire model.</li>
+          <li>Roads, milling, silviculture, habitat, carbon and community values are outside this demo.</li>
+          <li>The 3D tree layer in the wider FRESH Fire Studio is synthetic; this lab uses block geometry and yield curves, not individual trees.</li>
+        </ul>
+      </div>
+      <p class="muted">Data: <a href="https://github.com/UBC-FRESH/femic-afrf-gavinlake-instance">UBC-FRESH/femic-afrf-gavinlake-instance</a>. Derived artifacts CC BY 4.0; source layers OGL-BC. Blowdown framing after Begin (2011), UQAM.</p>
+    </section>
+  </article>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><a href="../">FRESH Fire Studio</a> · UBC FRESH Lab · Faculty of Forestry &amp; Environmental Stewardship</span>
+    <span><a href="index.html#lab">Back to the lab</a> · <a href="index.html#notes">Model notes</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

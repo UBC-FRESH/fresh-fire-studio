@@ -52,7 +52,8 @@ are not in this demo.
 
 ## Files
 
-- `portal/frst422/index.html` — page structure.
+- `portal/frst422/index.html` — lab page.
+- `portal/frst422/lecture.html` — lecture narrative.
 - `portal/frst422/style.css` — visual design.
 - `portal/frst422/app.js` — landscape, disturbance, planner, charts and map.
 - `portal/frst422/data/gavin.js` — generated browser dataset.
