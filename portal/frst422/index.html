@@ -18,6 +18,7 @@
     <nav class="topnav">
       <a href="../">FRESH Fire Studio</a>
       <a href="index.html#lab">Lab</a>
+      <a href="#guided">Walkthrough</a>
       <a href="lecture.html">Lecture</a>
       <a href="index.html#notes">Notes</a>
       <button id="focus" class="topnav-button" type="button">Focus lab</button>
@@ -56,6 +57,21 @@
         <button id="play" class="btn" type="button" disabled>▶ Play</button>
       </div>
     </div>
+
+    <section id="guided" class="guided-strip" aria-live="polite">
+      <div class="guided-left">
+        <div class="kicker">Presenter walkthrough</div>
+        <strong id="guidedStepLabel">Ready</strong>
+      </div>
+      <div class="guided-copy">
+        <b id="guidedTitle">Run the six-minute demo without hunting for controls.</b>
+        <span id="guidedText">Click Start. Each step sets the scenario, runs the simulation, and moves the map and timeline to the right place.</span>
+      </div>
+      <div class="guided-actions">
+        <button id="guidedPrev" class="btn small" type="button" disabled>← Back</button>
+        <button id="guidedNext" class="btn primary small" type="button">Start</button>
+      </div>
+    </section>
 
     <div class="controls" aria-label="Simulation controls">
       <label class="control">
@@ -107,14 +123,18 @@
             <div class="segmented" role="group" aria-label="Map scenario">
               <button id="mapRolling" class="active" type="button">Rolling</button>
               <button id="mapStatic" type="button">Static</button>
+              <button id="mapDifference" type="button">Difference</button>
             </div>
           </div>
         </div>
 
+        <div id="mapNote" class="map-note">Run the simulation to compare the two policies.</div>
+
         <div class="map-wrap">
+          <div id="mapBadge" class="map-badge">Initial landscape</div>
           <canvas id="map" aria-label="Map of Gavin Lake harvest and disturbance"></canvas>
           <div id="tooltip" class="tooltip" hidden></div>
-          <div class="map-legend">
+          <div id="mapLegend" class="map-legend">
             <span><i class="sw age-0"></i>0–40</span>
             <span><i class="sw age-1"></i>40–80</span>
             <span><i class="sw age-2"></i>80–120</span>
@@ -237,7 +257,7 @@
       <article class="note-card">
         <span class="num">04</span>
         <h3>Compare the trade-offs</h3>
-        <p>Look at harvested volume, missed targets, salvage, lost volume and ending growing stock. Replanning is not free: every period is a new decision problem, and the plan will move.</p>
+        <p>Look at harvested volume, missed targets, salvage, lost volume and ending growing stock. Switch the map to <strong>Difference</strong> to see which blocks each policy harvests. Replanning is not free: every period is a new decision problem, and the plan will move.</p>
       </article>
     </div>
 
@@ -270,7 +290,8 @@
     </div>
 
     <details class="presenter">
-      <summary>Presenter notes — a 6-minute walkthrough</summary>
+      <summary>Full presenter script — text backup for the guided strip</summary>
+      <p class="muted">The guided strip above runs these steps automatically. This is the long-form script if you prefer to drive manually.</p>
       <ol>
         <li><strong>Set the scene (0:00).</strong> “This is a deterministic planner on a real BC landscape. The plan is optimized for the initial inventory. It has no reason to expect a blowdown next period.” Press <em>Run simulation</em> with the default seed.</li>
         <li><strong>Read the map (1:00).</strong> The map colours age classes. Press <em>Play</em>. Point out the first red cluster: that is the disturbance. The orange blocks are the harvest in that period.</li>

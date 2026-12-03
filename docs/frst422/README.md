@@ -80,3 +80,16 @@ are not in this demo.
 The local `frst422/chablis.zip` contains only directory entries and macOS
 `__MACOSX` metadata; no BeanShell scripts were present in the archive when it
 was inspected. The rebuild does not depend on that archive.
+
+## Teaching UI
+
+- **Guided strip:** a six-step presenter walkthrough that sets the scenario,
+  runs the simulation, and moves the map and timeline to the right period.
+- **Map modes:** Rolling, Static and Difference. The Difference mode colours
+  rolling-only harvest blocks orange, static-only blocks blue, shared blocks
+  purple, and disturbed blocks red.
+- **Map note:** explains whether the current map is a fixed year-0 plan or a
+  plan re-solved after the observed disturbance, and reports how many harvest
+  blocks differ.
+- **Keyboard:** `Space` play/pause; `←`/`→` step.
+- **Focus lab:** hides the hero and notes for projection.

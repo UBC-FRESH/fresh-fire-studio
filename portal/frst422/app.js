@@ -38,6 +38,10 @@
     spatial: $('spatial'),
     mapRolling: $('mapRolling'),
     mapStatic: $('mapStatic'),
+    mapDifference: $('mapDifference'),
+    mapNote: $('mapNote'),
+    mapBadge: $('mapBadge'),
+    mapLegend: $('mapLegend'),
     map: $('map'),
     tooltip: $('tooltip'),
     periodTitle: $('periodTitle'),
@@ -53,6 +57,11 @@
     comparisonTable: $('comparisonTable'),
     runStatus: $('runStatus'),
     focus: $('focus'),
+    guidedStepLabel: $('guidedStepLabel'),
+    guidedTitle: $('guidedTitle'),
+    guidedText: $('guidedText'),
+    guidedPrev: $('guidedPrev'),
+    guidedNext: $('guidedNext'),
     takeaway: $('takeaway'),
     scaleBar: $('scaleBar'),
   };
@@ -66,6 +75,8 @@
     playing: false,
     timer: null,
     selected: null,
+    guidedStep: -1,
+    guidedBusy: false,
     mapSize: { w: 0, h: 0 },
     paths: null,
     projection: null,
@@ -139,6 +150,14 @@
     if (age < 120) return '#8fd07a';
     if (age < 200) return '#3f8f4a';
     return '#1d4d33';
+  }
+
+  function mutedAgeColor(age) {
+    if (age < 40) return '#e7efe2';
+    if (age < 80) return '#d9e7d4';
+    if (age < 120) return '#c9ddc5';
+    if (age < 200) return '#b6ceb6';
+    return '#a3bdaa';
   }
 
   function ageClass(age) {
@@ -480,7 +499,24 @@
     els.salvageOut.textContent = `${els.salvage.value}%`;
   }
 
-  function runSimulation() {
+  function syncMapButtons() {
+    els.mapRolling.classList.toggle('active', state.view === 'rolling');
+    els.mapStatic.classList.toggle('active', state.view === 'static');
+    els.mapDifference.classList.toggle('active', state.view === 'difference');
+  }
+
+  function setControlValues(values) {
+    if (values.disturbance !== undefined) els.disturbance.value = values.disturbance;
+    if (values.landbase !== undefined) els.landbase.value = values.landbase;
+    if (values.seed !== undefined) els.seed.value = values.seed;
+    if (values.returnInterval !== undefined) els.returnInterval.value = values.returnInterval;
+    if (values.target !== undefined) els.target.value = values.target;
+    if (values.salvage !== undefined) els.salvage.value = values.salvage;
+    if (values.spatial !== undefined) els.spatial.checked = values.spatial;
+    updateControlLabels();
+  }
+
+  function runSimulation(onDone) {
     updateControlLabels();
     const params = readParams();
     els.run.disabled = true;
@@ -497,13 +533,13 @@
       state.current = 0;
       state.view = 'rolling';
       state.selected = null;
-      els.mapRolling.classList.add('active');
-      els.mapStatic.classList.remove('active');
+      syncMapButtons();
       els.play.disabled = false;
       els.run.disabled = false;
       const count = events.flat().length;
       els.runStatus.textContent = `Run complete · ${count} disturbance${count === 1 ? '' : 's'} · seed ${params.seed}`;
       renderAll();
+      if (typeof onDone === 'function') onDone();
     }, 25);
   }
 
@@ -543,9 +579,166 @@
 
   function setView(view) {
     state.view = view;
-    els.mapRolling.classList.toggle('active', view === 'rolling');
-    els.mapStatic.classList.toggle('active', view === 'static');
+    syncMapButtons();
     renderAll();
+  }
+
+  // -------------------------------------------------------------------------
+  // Guided walkthrough
+  // -------------------------------------------------------------------------
+
+  const GUIDED_STEPS = [
+    {
+      title: 'Start with a deterministic world.',
+      text: 'Disturbance = None. Both policies are identical because there is nothing to react to. This is the year-0 plan with no surprises.',
+    },
+    {
+      title: 'Add the stochastic disturbance.',
+      text: 'Switch to blowdown and run. The event sequence is seeded, so the static and rolling policies will see exactly the same events.',
+    },
+    {
+      title: 'Jump to the first response.',
+      text: 'Move to the period after the first blowdown. Red blocks are disturbed; orange blocks are the rolling harvest after re-planning.',
+    },
+    {
+      title: 'Show the fixed plan.',
+      text: 'Switch to Static. This is the year-0 schedule, unchanged. Look at the map note: it was fixed at year 0 and has no recourse.',
+    },
+    {
+      title: 'Show the difference.',
+      text: 'Switch to Difference. Orange = harvested only by rolling; blue = harvested only by static; purple = both. This is what switching the map actually does.',
+    },
+    {
+      title: 'Read the comparison.',
+      text: 'Use the table and charts. Ask which metric matters: total harvest, minimum period, ending stock, salvage, or lost volume.',
+    },
+  ];
+
+  function renderGuided() {
+    const step = state.guidedStep;
+    if (step < 0) {
+      els.guidedStepLabel.textContent = 'Ready';
+      els.guidedTitle.textContent = 'Run the six-minute demo without hunting for controls.';
+      els.guidedText.textContent =
+        'Click Start. Each step sets the scenario, runs the simulation, and moves the map and timeline to the right place.';
+      els.guidedNext.textContent = 'Start';
+      els.guidedPrev.disabled = true;
+      els.guidedNext.disabled = state.guidedBusy;
+      return;
+    }
+    const info = GUIDED_STEPS[step];
+    els.guidedStepLabel.textContent = `Step ${step + 1} / ${GUIDED_STEPS.length}`;
+    els.guidedTitle.textContent = info.title;
+    els.guidedText.textContent = info.text;
+    els.guidedNext.textContent = step < GUIDED_STEPS.length - 1 ? 'Next step →' : 'Restart';
+    els.guidedPrev.disabled = state.guidedBusy || step === 0;
+    els.guidedNext.disabled = state.guidedBusy;
+  }
+
+  function applyGuidedStep() {
+    const step = state.guidedStep;
+    if (step < 0 || state.guidedBusy) return;
+    state.guidedBusy = true;
+    els.guidedNext.disabled = true;
+    els.guidedPrev.disabled = true;
+    els.guidedNext.textContent = 'Applying…';
+
+    const done = () => {
+      state.guidedBusy = false;
+      renderGuided();
+    };
+
+    if (step === 0) {
+      setControlValues({
+        disturbance: 'none',
+        landbase: 'all',
+        seed: 7,
+        returnInterval: 30,
+        target: 185,
+        salvage: 65,
+        spatial: true,
+      });
+      runSimulation(() => {
+        setCurrent(0);
+        setView('rolling');
+        done();
+      });
+      return;
+    }
+
+    if (step === 1) {
+      setControlValues({
+        disturbance: 'blowdown',
+        landbase: 'all',
+        seed: 7,
+        returnInterval: 30,
+        target: 185,
+        salvage: 65,
+        spatial: true,
+      });
+      runSimulation(() => {
+        setCurrent(0);
+        setView('rolling');
+        done();
+      });
+      return;
+    }
+
+    if (step === 2) {
+      const first = state.events
+        .flat()
+        .sort((a, b) => a.period - b.period || a.id.localeCompare(b.id))[0];
+      setCurrent(first ? Math.min(PERIODS, first.period + 2) : 0);
+      setView('rolling');
+      done();
+      return;
+    }
+
+    if (step === 3) {
+      setView('static');
+      done();
+      return;
+    }
+
+    if (step === 4) {
+      setView('difference');
+      done();
+      return;
+    }
+
+    if (step === 5) {
+      setView('rolling');
+      const panel = document.querySelector('.results-panel');
+      if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      done();
+    }
+  }
+
+  function guidedNext() {
+    if (state.guidedBusy) return;
+    if (state.guidedStep < 0) {
+      state.guidedStep = 0;
+    } else if (state.guidedStep < GUIDED_STEPS.length - 1) {
+      state.guidedStep += 1;
+    } else {
+      state.guidedStep = -1;
+      renderGuided();
+      return;
+    }
+    renderGuided();
+    applyGuidedStep();
+  }
+
+  function guidedPrev() {
+    if (state.guidedBusy) return;
+    if (state.guidedStep > 0) {
+      state.guidedStep -= 1;
+      renderGuided();
+      applyGuidedStep();
+    } else {
+      state.guidedStep = -1;
+      renderGuided();
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -599,10 +792,22 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const result = state.results[state.view];
-    const snap = result.snapshots[state.current];
-    const action = state.current > 0 ? result.periods[state.current - 1] : null;
+    const isDifference = state.view === 'difference';
+    const result = isDifference ? state.results.rolling : state.results[state.view];
+    const snap = state.results.rolling.snapshots[state.current];
+    const action = isDifference
+      ? state.current > 0
+        ? state.results.rolling.periods[state.current - 1]
+        : null
+      : state.current > 0
+        ? result.periods[state.current - 1]
+        : null;
+    const staticAction =
+      isDifference && state.current > 0
+        ? state.results.static.periods[state.current - 1]
+        : null;
     const harvested = new Set(action ? action.harvestIds : []);
+    const staticHarvested = new Set(staticAction ? staticAction.harvestIds : []);
     const disturbed = new Set();
     if (action) {
       for (const event of action.eventSummaries) {
@@ -613,18 +818,32 @@
     for (let i = 0; i < DATA.blocks.length; i += 1) {
       const block = DATA.blocks[i];
       const isHarvested = harvested.has(i);
+      const isStatic = staticHarvested.has(i);
       const isDisturbed = disturbed.has(i);
       let fill;
-      if (isHarvested && isDisturbed) fill = '#7a271a';
-      else if (isHarvested) fill = '#e8590c';
-      else if (isDisturbed) fill = '#b42318';
-      else if (block.m !== 1) fill = '#ded8ca';
-      else fill = ageColor(snap.ages[i]);
+      if (isDifference) {
+        if (isHarvested && isStatic) fill = '#6d28d9';
+        else if (isHarvested) fill = '#e8590c';
+        else if (isStatic) fill = '#1d4ed8';
+        else if (isDisturbed) fill = '#b42318';
+        else if (block.m !== 1) fill = '#e6e1d6';
+        else fill = mutedAgeColor(snap.ages[i]);
+      } else if (isHarvested && isDisturbed) {
+        fill = '#7a271a';
+      } else if (isHarvested) {
+        fill = '#e8590c';
+      } else if (isDisturbed) {
+        fill = '#b42318';
+      } else if (block.m !== 1) {
+        fill = '#ded8ca';
+      } else {
+        fill = ageColor(snap.ages[i]);
+      }
 
       ctx.fillStyle = fill;
       ctx.fill(state.paths[i]);
       ctx.lineWidth = 0.4;
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.strokeStyle = isDifference ? 'rgba(255,255,255,0.45)' : 'rgba(255,255,255,0.28)';
       ctx.stroke(state.paths[i]);
     }
 
@@ -643,6 +862,82 @@
     ctx.textAlign = 'right';
     ctx.fillText('N ↑', w - 14, 20);
     ctx.textAlign = 'left';
+
+    renderMapNote();
+    renderMapLegend();
+  }
+
+  function renderMapNote() {
+    if (!state.results) {
+      els.mapBadge.className = 'map-badge';
+      els.mapBadge.textContent = 'Initial landscape';
+      els.mapNote.innerHTML = 'Run the simulation to compare the two policies.';
+      return;
+    }
+    if (state.current === 0) {
+      els.mapBadge.className = 'map-badge';
+      els.mapBadge.textContent = 'Initial landscape';
+      els.mapNote.innerHTML =
+        '<b>Initial landscape.</b> No harvest or disturbance has been applied yet. Use <b>Play</b> or the timeline to move through the run.';
+      return;
+    }
+    const start = (state.current - 1) * PERIOD_YEARS;
+    const end = state.current * PERIOD_YEARS;
+    if (state.view === 'static') {
+      els.mapBadge.className = 'map-badge static';
+      els.mapBadge.textContent = 'Static · fixed at year 0';
+      els.mapNote.innerHTML =
+        `<b>Static plan · fixed at year 0.</b> The ${start}–${end} harvest was scheduled before any disturbance. ` +
+        'There is no recourse: the plan does not move when the landscape changes.';
+      return;
+    }
+    if (state.view === 'difference') {
+      els.mapBadge.className = 'map-badge difference';
+      els.mapBadge.textContent = 'Difference · rolling vs static';
+      const s = state.results.static.periods[state.current - 1];
+      const r = state.results.rolling.periods[state.current - 1];
+      const sSet = new Set(s.harvestIds);
+      const rSet = new Set(r.harvestIds);
+      const both = [...rSet].filter((id) => sSet.has(id)).length;
+      const rollingOnly = r.harvestIds.length - both;
+      const staticOnly = s.harvestIds.length - both;
+      els.mapNote.innerHTML =
+        `<b>Difference · ${start}–${end}.</b> ` +
+        `<span style="color:#b93d10"><b>${rollingOnly}</b> rolling-only</span> · ` +
+        `<span style="color:#1d4ed8"><b>${staticOnly}</b> static-only</span> · ` +
+        `<span style="color:#6d28d9"><b>${both}</b> shared</span> harvest blocks. ` +
+        'The red blocks are the disturbance.';
+      return;
+    }
+    const observed = state.events.flat().filter((event) => event.period < state.current).length;
+    els.mapBadge.className = 'map-badge rolling';
+    els.mapBadge.textContent = `Rolling · re-solved at year ${start}`;
+    els.mapNote.innerHTML =
+      `<b>Rolling plan · re-solved at year ${start}.</b> ` +
+      `${observed} disturbance${observed === 1 ? '' : 's'} observed so far. ` +
+      'The remaining horizon is re-optimized and only the current period is committed.';
+  }
+
+  function renderMapLegend() {
+    if (!els.mapLegend) return;
+    if (state.view === 'difference') {
+      els.mapLegend.innerHTML =
+        '<span><i class="sw diff-rolling"></i>Rolling only</span>' +
+        '<span><i class="sw diff-static"></i>Static only</span>' +
+        '<span><i class="sw diff-both"></i>Both</span>' +
+        '<span><i class="sw disturbed"></i>Disturbed</span>' +
+        '<span><i class="sw nonmanaged"></i>Other</span>';
+      return;
+    }
+    els.mapLegend.innerHTML =
+      '<span><i class="sw age-0"></i>0–40</span>' +
+      '<span><i class="sw age-1"></i>40–80</span>' +
+      '<span><i class="sw age-2"></i>80–120</span>' +
+      '<span><i class="sw age-3"></i>120–200</span>' +
+      '<span><i class="sw age-4"></i>200+</span>' +
+      '<span><i class="sw harvested"></i>Harvested</span>' +
+      '<span><i class="sw disturbed"></i>Disturbed</span>' +
+      '<span><i class="sw nonmanaged"></i>N-class</span>';
   }
 
   function pointInPolygon(poly, x, y) {
@@ -685,22 +980,41 @@
       }
       state.selected = hit;
       const block = DATA.blocks[hit];
-      const result = state.results[state.view];
-      const snap = result.snapshots[state.current];
-      const action = state.current > 0 ? result.periods[state.current - 1] : null;
-      const harvested = action && action.harvestIds.includes(hit);
+      const isDifference = state.view === 'difference';
+      const rollingResult = state.results.rolling;
+      const snap = rollingResult.snapshots[state.current];
+      const rollingAction =
+        state.current > 0 ? rollingResult.periods[state.current - 1] : null;
+      const staticAction =
+        isDifference && state.current > 0
+          ? state.results.static.periods[state.current - 1]
+          : null;
+      const harvestedRolling = rollingAction && rollingAction.harvestIds.includes(hit);
+      const harvestedStatic = staticAction && staticAction.harvestIds.includes(hit);
       const disturbed =
-        action &&
-        action.eventSummaries.some((e) => e.impacts.some(([index]) => index === hit));
-      const status = harvested
-        ? disturbed
-          ? 'Harvested + disturbed'
-          : 'Harvested this period'
-        : disturbed
-          ? 'Disturbed this period'
-          : block.m === 1
-            ? 'C-class timber'
-            : 'N-class';
+        rollingAction &&
+        rollingAction.eventSummaries.some((e) => e.impacts.some(([index]) => index === hit));
+      const status = isDifference
+        ? harvestedRolling && harvestedStatic
+          ? 'Harvested by both policies'
+          : harvestedRolling
+            ? 'Rolling-only harvest'
+            : harvestedStatic
+              ? 'Static-only harvest'
+              : disturbed
+                ? 'Disturbed this period'
+                : block.m === 1
+                  ? 'C-class timber'
+                  : 'N-class'
+        : harvestedRolling
+          ? disturbed
+            ? 'Harvested + disturbed'
+            : 'Harvested this period'
+          : disturbed
+            ? 'Disturbed this period'
+            : block.m === 1
+              ? 'C-class timber'
+              : 'N-class';
 
       els.tooltip.innerHTML =
         `<b>Block ${block.id}</b><br>` +
@@ -905,7 +1219,10 @@
     if (state.current === 0) {
       els.periodTitle.textContent = 'Year 0 · initial landscape';
     } else if (state.current >= PERIODS) {
-      els.periodTitle.textContent = 'Year 200 · end state';
+      els.periodTitle.textContent =
+        state.view === 'difference' ? 'Year 200 · policy difference' : 'Year 200 · end state';
+    } else if (state.view === 'difference') {
+      els.periodTitle.textContent = `Year ${state.current * PERIOD_YEARS} · policy difference`;
     } else {
       els.periodTitle.textContent = `Year ${state.current * PERIOD_YEARS} · ${state.view} plan`;
     }
@@ -924,6 +1241,34 @@
         `${fmtInt(meta.managed_area_ha)} ha C-class, ` +
         `${fmtInt(meta.total_area_ha)} ha total. ` +
         `Total initial growing stock: <strong>${fmtCompact(meta.initial_volume_m3)} m³</strong>.`;
+      return;
+    }
+    if (state.view === 'difference') {
+      const staticPeriod = state.results.static.periods[state.current - 1];
+      const rollingPeriod = state.results.rolling.periods[state.current - 1];
+      const staticSet = new Set(staticPeriod.harvestIds);
+      const rollingSet = new Set(rollingPeriod.harvestIds);
+      const both = [...rollingSet].filter((id) => staticSet.has(id)).length;
+      const rollingOnly = rollingPeriod.harvestIds.length - both;
+      const staticOnly = staticPeriod.harvestIds.length - both;
+      const eventText = rollingPeriod.eventSummaries.length
+        ? ' Disturbance: ' +
+          rollingPeriod.eventSummaries
+            .map(
+              (event) =>
+                `${event.type === 'fire' ? 'fire' : 'blowdown'} ${fmtHa(event.appliedArea)} at ${fmtPct(event.severityMean)} severity`,
+            )
+            .join(' · ') +
+          '.'
+        : ' No disturbance this period.';
+      els.periodSummary.innerHTML =
+        `<strong>Year ${(state.current - 1) * PERIOD_YEARS}–${state.current * PERIOD_YEARS} · static vs rolling.</strong> ` +
+        `Static harvest <strong>${fmtCompact(staticPeriod.harvest)} m³</strong> (${staticPeriod.harvestIds.length} blocks) · ` +
+        `rolling harvest <strong>${fmtCompact(rollingPeriod.harvest)} m³</strong> (${rollingPeriod.harvestIds.length} blocks). ` +
+        `<span style="color:#b93d10"><b>${rollingOnly}</b> rolling-only</span>, ` +
+        `<span style="color:#1d4ed8"><b>${staticOnly}</b> static-only</span>, ` +
+        `<span style="color:#6d28d9"><b>${both}</b> shared</span>.` +
+        eventText;
       return;
     }
     const result = state.results[state.view];
@@ -1031,6 +1376,8 @@
     renderPeriodTitle();
     renderPeriodSummary();
     renderMap();
+    renderMapNote();
+    renderMapLegend();
     drawHarvestChart();
     drawStockChart();
     renderEventLog();
@@ -1042,18 +1389,21 @@
   // -------------------------------------------------------------------------
 
   function bind() {
-    els.run.addEventListener('click', runSimulation);
+    els.run.addEventListener('click', () => runSimulation());
     els.play.addEventListener('click', togglePlay);
     els.prev.addEventListener('click', () => setCurrent(state.current - 1));
     els.next.addEventListener('click', () => setCurrent(state.current + 1));
     els.time.addEventListener('input', () => setCurrent(parseInt(els.time.value, 10)));
     els.mapRolling.addEventListener('click', () => setView('rolling'));
     els.mapStatic.addEventListener('click', () => setView('static'));
+    els.mapDifference.addEventListener('click', () => setView('difference'));
     els.returnInterval.addEventListener('input', updateControlLabels);
     els.target.addEventListener('input', updateControlLabels);
     els.salvage.addEventListener('input', updateControlLabels);
     els.map.addEventListener('mousemove', handleMapMove);
     els.map.addEventListener('mouseleave', handleMapLeave);
+    els.guidedNext.addEventListener('click', guidedNext);
+    els.guidedPrev.addEventListener('click', guidedPrev);
     els.focus.addEventListener('click', () => {
       document.body.classList.toggle('focus');
       const on = document.body.classList.contains('focus');
@@ -1095,6 +1445,7 @@
     $('statStock').textContent = `${(meta.initial_volume_m3 / 1e6).toFixed(2)}M m³`;
     updateControlLabels();
     bind();
+    renderGuided();
     requestAnimationFrame(() => {
       resizeMap();
       // Auto-run the default scenario so the page is alive when it opens.
