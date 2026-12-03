@@ -38,3 +38,13 @@ def test_sofeu_alias_redirects_to_sopfeu() -> None:
     page = (ROOT / "portal" / "sofeu" / "index.html").read_text(encoding="utf-8")
     assert 'url=../sopfeu/' in page
     assert 'href="../sopfeu/"' in page
+
+
+def test_frst422_portal_points_at_gavin_data() -> None:
+    page = (ROOT / "portal" / "frst422" / "index.html").read_text(encoding="utf-8")
+    script = (ROOT / "portal" / "frst422" / "app.js").read_text(encoding="utf-8")
+    assert "Gavin Lake" in page
+    assert "rolling-horizon" in page.lower()
+    assert "data/gavin.js" in page
+    assert "window.FRST422" in script
+    assert "harvestable" in script

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRST 422 · Rolling-horizon planning under disturbance</title>
+<meta name="description" content="A browser lab for rolling-horizon forest planning under stochastic blowdown and fire on the AFRF Gavin Lake block, British Columbia.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../">
+      <span class="brand-mark"></span>
+      <span class="brand-text"><strong>FRST 422</strong><small>Forest estate modelling · UBC FRESH Lab</small></span>
+    </a>
+    <nav class="topnav">
+      <a href="../">FRESH Fire Studio</a>
+      <a href="#lab">Lab</a>
+      <a href="#notes">Notes</a>
+      <button id="focus" class="topnav-button" type="button">Focus lab</button>
+      <span class="pill">Browser only · no local software</span>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Final lecture · natural disturbance and wood supply</div>
+      <h1>A plan is a bet about the <em>future</em>.</h1>
+      <p class="lede">A deterministic harvest plan is optimized for the landscape you think you have. Blowdown and fire change that landscape. This lab compares a fixed 200-year plan with rolling-horizon re-planning with recourse on the AFRF Gavin Lake block, British Columbia.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#lab">Open the lab ↓</a>
+        <a class="btn" href="#notes">Read the lecture notes</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div><b id="statBlocks">2,907</b><span>blocks in the case</span></div>
+      <div><b id="statArea">6,315 ha</b><span>Gavin Lake block</span></div>
+      <div><b id="statStock">1.42M m³</b><span>initial growing stock</span></div>
+      <div><b>200 yr</b><span>20 ten-year periods</span></div>
+    </div>
+  </section>
+
+  <section id="lab" class="lab">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Interactive lab</div>
+        <h2>Run the same landscape under two policies.</h2>
+      </div>
+      <div class="section-actions">
+        <button id="run" class="btn primary" type="button">Run simulation</button>
+        <button id="play" class="btn" type="button" disabled>▶ Play</button>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Simulation controls">
+      <label class="control">
+        <span>Seed</span>
+        <input id="seed" type="number" value="7" min="1" max="9999" step="1">
+      </label>
+      <label class="control">
+        <span>Disturbance</span>
+        <select id="disturbance">
+          <option value="blowdown">Blowdown</option>
+          <option value="fire">Fire</option>
+          <option value="both">Blowdown + fire</option>
+          <option value="none">None (deterministic)</option>
+        </select>
+      </label>
+      <label class="control">
+        <span>Land base</span>
+        <select id="landbase">
+          <option value="all">All blocks</option>
+          <option value="c">C-class only</option>
+        </select>
+      </label>
+      <label class="control wide">
+        <span>Return interval <output id="returnOut">30 yr</output></span>
+        <input id="return" type="range" min="15" max="60" value="30" step="1">
+      </label>
+      <label class="control wide">
+        <span>Harvest target <output id="targetOut">185k m³ / period</output></span>
+        <input id="target" type="range" min="150" max="220" value="185" step="5">
+      </label>
+      <label class="control wide">
+        <span>Salvage rate <output id="salvageOut">65%</output></span>
+        <input id="salvage" type="range" min="0" max="100" value="65" step="5">
+      </label>
+      <label class="check">
+        <input id="spatial" type="checkbox" checked>
+        <span>Spatial dispersion</span>
+      </label>
+    </div>
+
+    <div class="workspace">
+      <section class="panel map-panel">
+        <div class="panel-head">
+          <div>
+            <div class="kicker">Gavin Lake · EPSG:3005</div>
+            <h3 id="periodTitle">Year 0 · initial landscape</h3>
+          </div>
+          <div class="map-tools">
+            <div class="segmented" role="group" aria-label="Map scenario">
+              <button id="mapRolling" class="active" type="button">Rolling</button>
+              <button id="mapStatic" type="button">Static</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-wrap">
+          <canvas id="map" aria-label="Map of Gavin Lake harvest and disturbance"></canvas>
+          <div id="tooltip" class="tooltip" hidden></div>
+          <div class="map-legend">
+            <span><i class="sw age-0"></i>0–40</span>
+            <span><i class="sw age-1"></i>40–80</span>
+            <span><i class="sw age-2"></i>80–120</span>
+            <span><i class="sw age-3"></i>120–200</span>
+            <span><i class="sw age-4"></i>200+</span>
+            <span><i class="sw harvested"></i>Harvested</span>
+            <span><i class="sw disturbed"></i>Disturbed</span>
+            <span><i class="sw nonmanaged"></i>N-class</span>
+          </div>
+          <div id="scaleBar" class="scale-bar"></div>
+        </div>
+
+        <div class="timeline">
+          <button id="prev" class="icon-btn" type="button" aria-label="Previous period">←</button>
+          <input id="time" type="range" min="0" max="20" value="0" step="1">
+          <button id="next" class="icon-btn" type="button" aria-label="Next period">→</button>
+          <output id="timeOut">Year 0</output>
+        </div>
+
+        <div id="periodSummary" class="period-summary">
+          Press <strong>Run simulation</strong> to generate a disturbance sequence and compare the two policies.
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Wood supply</div>
+              <h3>Harvest vs target</h3>
+            </div>
+            <div class="inline-legend">
+              <span><i class="bar rolling"></i>Rolling</span>
+              <span><i class="line static"></i>Static</span>
+              <span><i class="line target"></i>Target</span>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="harvestChart"></canvas></div>
+        </section>
+
+        <section class="panel chart-panel">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Capital</div>
+              <h3>Growing stock</h3>
+            </div>
+            <div class="inline-legend">
+              <span><i class="line rolling"></i>Rolling</span>
+              <span><i class="line static"></i>Static</span>
+            </div>
+          </div>
+          <div class="chart-wrap"><canvas id="stockChart"></canvas></div>
+        </section>
+
+        <section class="panel event-panel">
+          <div class="panel-head">
+            <div>
+              <div class="kicker">Disturbance</div>
+              <h3>Event log</h3>
+            </div>
+            <span id="eventCount" class="muted">—</span>
+          </div>
+          <div id="eventLog" class="event-log">
+            <p class="muted">Run the simulation to generate a stochastic event sequence.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel results-panel">
+      <div class="panel-head">
+        <div>
+          <div class="kicker">Same seed, same events, two policies</div>
+          <h3>What changes when you can replan?</h3>
+        </div>
+        <span id="runStatus" class="muted">No run yet</span>
+      </div>
+      <div class="results-grid">
+        <div class="table-wrap">
+          <table id="comparisonTable">
+            <thead>
+              <tr><th>Metric</th><th>Static plan</th><th>Rolling horizon</th><th>Difference</th></tr>
+            </thead>
+            <tbody>
+              <tr><td colspan="4" class="muted">Run the simulation to populate the comparison.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="takeaway" id="takeaway">
+          <div class="kicker">The teaching point</div>
+          <p>The fixed plan is not “wrong” at year 0. It becomes wrong as the future diverges from the assumptions used to build it. Rolling re-planning is a way to buy back some of that error — at the cost of re-solving and accepting that the plan will change.</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section id="notes" class="notes">
+    <div class="section-head">
+      <div>
+        <div class="kicker">Lecture notes</div>
+        <h2>What to look for in the run.</h2>
+      </div>
+    </div>
+    <div class="note-grid">
+      <article class="note-card">
+        <span class="num">01</span>
+        <h3>Plan once</h3>
+        <p>At year 0, the deterministic planner allocates harvest across 20 periods using the initial landscape. It is optimized for the world it knows — including the yield curves and the harvest target.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">02</span>
+        <h3>Disturbance arrives</h3>
+        <p>Blowdown or fire kills merchantable volume, creates salvage, and changes the age-class map. The fixed plan continues to execute on a landscape it did not anticipate.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">03</span>
+        <h3>Replan with recourse</h3>
+        <p>The rolling planner observes the event, updates the state, and re-solves the remaining horizon. It commits only the next period, then repeats. <strong>Recourse</strong> means later decisions can respond to what actually happened, instead of being locked into the year-0 plan.</p>
+      </article>
+      <article class="note-card">
+        <span class="num">04</span>
+        <h3>Compare the trade-offs</h3>
+        <p>Look at harvested volume, missed targets, salvage, lost volume and ending growing stock. Replanning is not free: every period is a new decision problem, and the plan will move.</p>
+      </article>
+    </div>
+
+    <div class="panel prose" style="margin-bottom:14px">
+      <h3>Why this rebuild</h3>
+      <p>The original lecture used the Patchworks C5 sample and a BeanShell script to demonstrate rolling-horizon re-planning with recourse. That workflow was fragile in a live classroom. This version keeps the conceptual experiment — a deterministic plan, a stochastic disturbance, and a re-planning policy — but runs it on the public WS4 Gavin Lake instance in a browser. There is no Patchworks installation, no local solver, and no script to debug in front of the class. The blowdown framing follows Begin (2011) on Québec yellow-birch disturbance regimes; the landscape is the BC Gavin Lake block.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="panel prose">
+        <h3>How the browser model works</h3>
+        <ul>
+          <li><strong>Landscape.</strong> 2,907 blocks from the AFRF Gavin Lake WS4 instance; 4,663 ha are C-class, 6,315 ha total. The WS4 baseline schedules all 2,907 blocks; the land-base control lets you restrict harvest to C-class only. Block geometry is simplified for canvas rendering.</li>
+          <li><strong>Growth.</strong> Per-track standing-volume curves from the WS4 instance, sampled at integer ages. Harvest resets a block to age 0; the next period grows it forward.</li>
+          <li><strong>Planner.</strong> A deterministic, volume-ranked harvest scheduler with a minimum harvest age of 80 years and optional spatial dispersion. It is a teaching planner, not the full WS4 optimizer.</li>
+          <li><strong>Disturbance.</strong> A seeded Poisson event process. Events are spatial clusters with a type, size and severity. Blowdown is partial mortality; severe fire can be stand-replacing. Salvage recovers a share of killed merchantable volume.</li>
+          <li><strong>Policies.</strong> The static plan is solved once at year 0. The rolling plan re-solves the remaining horizon at the start of every period, after the observed disturbance.</li>
+        </ul>
+      </div>
+      <div class="panel prose">
+        <h3>What is deliberately simplified</h3>
+        <ul>
+          <li>This is a teaching model, not an operational forecast or a full WS4 optimization run.</li>
+          <li>The disturbance generator is a scenario device, not a calibrated fire or windthrow model for Gavin Lake.</li>
+          <li>The harvest planner is a deterministic heuristic; it does not solve a formal MIP or reproduce the WS4 objective function.</li>
+          <li>Roads, milling, silviculture, habitat and carbon are outside the demo. The point is the rolling-horizon logic.</li>
+          <li>The 200-year horizon and 10-year periods are chosen for classroom speed and legibility.</li>
+        </ul>
+      </div>
+    </div>
+
+    <details class="presenter">
+      <summary>Presenter notes — a 6-minute walkthrough</summary>
+      <ol>
+        <li><strong>Set the scene (0:00).</strong> “This is a deterministic planner on a real BC landscape. The plan is optimized for the initial inventory. It has no reason to expect a blowdown next period.” Press <em>Run simulation</em> with the default seed.</li>
+        <li><strong>Read the map (1:00).</strong> The map colours age classes. Press <em>Play</em>. Point out the first red cluster: that is the disturbance. The orange blocks are the harvest in that period.</li>
+        <li><strong>Freeze the fixed plan (2:00).</strong> Switch the map to <em>Static</em>. The harvest sequence was fixed at year 0. It cannot move away from damaged blocks or chase salvage.</li>
+        <li><strong>Replan with recourse (3:00).</strong> Switch back to <em>Rolling</em>. At the next period, the planner re-solves the remaining horizon using the observed state. The harvest pattern changes.</li>
+        <li><strong>Compare the trajectories (4:00).</strong> Use the harvest and growing-stock charts. Ask: which policy has the higher minimum period harvest? Which ends with more stock? Where did the fixed plan miss the target?</li>
+        <li><strong>Change the world (5:00).</strong> Change the seed, return interval, disturbance type or salvage rate. Re-run. The point is not one answer; it is the comparison between learning and not learning.</li>
+      </ol>
+      <p class="muted">Presenter shortcuts: <strong>Space</strong> = play/pause · <strong>←</strong>/<strong>→</strong> = step.</p>
+    </details>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span><a href="../">FRESH Fire Studio</a> · UBC FRESH Lab · Faculty of Forestry &amp; Environmental Stewardship</span>
+    <span>Gavin Lake data: <a href="https://github.com/UBC-FRESH/femic-afrf-gavinlake-instance">UBC-FRESH/femic-afrf-gavinlake-instance</a> · CC BY 4.0 derived · OGL-BC source</span>
+  </div>
+</footer>
+
+<script src="data/gavin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

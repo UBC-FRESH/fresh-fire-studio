@@ -36,6 +36,7 @@ def _rewrite_index(payload: str) -> str:
     payload = payload.replace('href="/reel"', 'href="reel/index.html"')
     payload = payload.replace('href="/suppression"', 'href="suppression/"')
     payload = payload.replace('href="/sopfeu"', 'href="sopfeu/index.html"')
+    payload = payload.replace('href="/frst422"', 'href="frst422/index.html"')
     payload = payload.replace('href="/briefs/bc"', 'href="briefs/bc.html"')
     payload = payload.replace('href="/briefs/cfs"', 'href="briefs/cfs.html"')
     payload = payload.replace('src="/static/', 'src="static/')
@@ -95,7 +96,7 @@ def main() -> None:
     (OUT / "briefs").mkdir(exist_ok=True)
     for name in ("bc", "cfs"):
         (OUT / "briefs" / f"{name}.html").write_text(brief(name), encoding="utf-8")
-    for name in ("sopfeu", "sofeu"):
+    for name in ("sopfeu", "sofeu", "frst422"):
         page_dir = ROOT / "portal" / name
         if page_dir.is_dir():
             shutil.copytree(page_dir, OUT / name)

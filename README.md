@@ -6,6 +6,7 @@ A public 3D benchmark-fire portal from the UBC FRESH Lab.
 
 - Permanent portal: <https://ubc-fresh.github.io/fresh-fire-studio/>
 - Reel: <https://ubc-fresh.github.io/fresh-fire-studio/reel/>
+- FRST 422 rolling-horizon lecture: <https://ubc-fresh.github.io/fresh-fire-studio/frst422/>
 - BC framing: <https://ubc-fresh.github.io/fresh-fire-studio/bc.html>
 - CFS framing: <https://ubc-fresh.github.io/fresh-fire-studio/cfs.html>
 - VRI pilot prototype: <https://ubc-fresh.github.io/fresh-fire-studio/pilot-vri.html>

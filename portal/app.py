@@ -314,7 +314,7 @@ footer{{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);fo
   <form id="assistant-form"><textarea id="assistant-question" maxlength="1200" placeholder="Ask about the fires, model, VRI pilots, or a pilot…" aria-label="Your question"></textarea><button id="assistant-submit" type="submit">Ask</button></form>
   <div id="assistant-status">Ask about the fire, the model, the VRI pilots, or a pilot.</div>
 </aside>
-<footer><span><a href="https://fresh.forestry.ubc.ca">UBC FRESH Lab</a> · Forest Resources and Ecosystem Services Hub · UBC Faculty of Forestry & Environmental Stewardship</span><span><a href="/reel">70s reel</a> · <a href="/bc">BC</a> · <a href="/cfs">CFS</a> · <a href="/sopfeu">SOPFEU</a> · synthetic tree layer · research use</span></footer>
+<footer><span><a href="https://fresh.forestry.ubc.ca">UBC FRESH Lab</a> · Forest Resources and Ecosystem Services Hub · UBC Faculty of Forestry & Environmental Stewardship</span><span><a href="/reel">70s reel</a> · <a href="/bc">BC</a> · <a href="/cfs">CFS</a> · <a href="/sopfeu">SOPFEU</a> · <a href="/frst422">FRST 422</a> · synthetic tree layer · research use</span></footer>
 </div></body></html>"""
 
 
@@ -480,4 +480,9 @@ app.mount(
     "/sofeu",
     StaticFiles(directory=ROOT / "portal" / "sofeu", html=True),
     name="sofeu",
+)
+app.mount(
+    "/frst422",
+    StaticFiles(directory=ROOT / "portal" / "frst422", html=True),
+    name="frst422",
 )
